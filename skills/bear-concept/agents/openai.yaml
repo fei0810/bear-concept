@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bear Concept · 概念杠杆"
+  short_description: "Extract sharp meso-concepts, hidden constraints, and AI guardrails from plain language"
+  default_prompt: "Use $bear-concept to identify the core meso-concept behind this problem, check overkill boundaries, and lock in hidden constraints."

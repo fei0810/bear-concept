@@ -1,0 +1,13 @@
+{
+  "name": "bear-concept",
+  "owner": {
+    "name": "熊言熊语"
+  },
+  "plugins": [
+    {
+      "name": "bear-concept",
+      "source": "./",
+      "description": "从日常白话中抽离精准中观概念、展开约束槽位并提升与 AI 协作效率的开源 Agent Skill，内置三姿态路由与目录外升级兼容账本。"
+    }
+  ]
+}
