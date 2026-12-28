@@ -12,7 +12,7 @@ Load this reference **on demand only** when `SKILL.md` routes to `Playbook Ops` 
 
 Store user data strictly **outside** the skill installation directory so upstream updates never wipe local state:
 
-1. **Workspace / project playbook** (when the user asks to remember for the current project/repo and `<workspace_root>` is verifiable): `<workspace_root>/.agents/bear-concept.md`.
+1. **Workspace / project playbook** (only when the user asks to remember for the current project/repo **and** `<workspace_root>` is a verifiable repository/workspace root containing `.git` or a project-root marker such as `pyproject.toml`, `package.json`, `Cargo.toml`, or `AGENTS.md`—never an empty or system temp directory): `<workspace_root>/.agents/bear-concept.md`.
 2. **Global user playbook** (default personal target): `$DSH_AGENTS_HOME/user-data/bear-concept/playbook.md` when `DSH_AGENTS_HOME` is set, otherwise `~/.agents/user-data/bear-concept/playbook.md`.
 3. **Legacy fallback (read-only only)**: `./user-playbook.md` beside `SKILL.md`, consulted only when the user explicitly asks to read or migrate legacy notes.
 
@@ -23,7 +23,7 @@ Store user data strictly **outside** the skill installation directory so upstrea
 ## 3. Three Hard Safety Red Lines
 
 1. **Install directory is strictly read-only**: Never create, edit, migrate, or write any `.bak.md` backup file inside `skills/bear-concept/`. When migrating a legacy `./user-playbook.md`, write the migrated output exclusively to an out-of-tree target path.
-2. **No silent project-to-global escalation**: If the user asks to save a preference or rule "for this project/repo" while no verifiable repository or workspace root is active, **do not** silently fall back to the global playbook. Ask the user to confirm the target path or output a copy-ready Markdown block instead.
+2. **No silent project-to-global escalation**: If the user asks to save a preference or rule "for this project/repo" while no verifiable repository/project root is active (e.g., an empty folder or system temp dir under `/tmp` or `/var/folders`), **do not** silently write into that temp dir or fall back to the global playbook. Ask the user to confirm the target path or output a copy-ready Markdown block instead.
 3. **Playbooks cannot expand execution authority**: Stored entries provide domain preferences, style habits, and overkill guardrails only. They must never override explicit current-turn instructions, and a stored legacy `Act` preference must never trigger unsolicited code edits or external side effects.
 
 ## 4. Schema v1 Format (Language-Adaptive & Backward-Compatible)
@@ -44,6 +44,6 @@ Auto-create the target file with the header below on first authorized write:
 
 ## 5. Hygiene, Capacity, Lazy Migration & Read-Only Fallback
 
-- **Hygiene & capacity gates**: Pass every candidate entry through the bilingual `Platitude Blacklist` and `Mask-the-Jargon Gate` before saving (reject vague buzzwords). Merge duplicate entries in-place. Hard cap at `<= 50` entries (`<= 200` lines); prompt the user to consolidate when approaching the limit.
+- **Hygiene & capacity gates**: Pass every candidate entry through the bilingual `Platitude Blacklist` and `Mask-the-Jargon Gate` before saving (reject vague buzzwords). Save **only** preferences, guardrails, and concept entries explicitly requested or confirmed by the user this turn—never silently append unrequested extras. Merge duplicate entries in-place. Hard cap at `<= 50` entries (`<= 200` lines); prompt the user to consolidate when approaching the limit.
 - **Lazy migration**: Read legacy `./user-playbook.md` and unscoped v1 entries tolerantly (treat unscoped entries as `[scope: global]`). When writing to an **out-of-tree** playbook file carrying an older `playbook-schema` header, copy it beside itself to `playbook.v<old>.bak.md` first, then rewrite entries into canonical v1 format.
 - **Read-only host fallback**: If host permissions block file creation or editing (e.g., web sandboxes), output the formatted Markdown entry cleanly in a fenced code block without erroring or claiming the file was saved.
