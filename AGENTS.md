@@ -1,6 +1,6 @@
 # `bear-concept` 仓库约定
 
-- **定位**：MIT 开源纯协议型 Agent Skill（无必选运行时脚本或检索 API Key），从模糊白话提炼跨学科中观概念、展开隐含约束槽与 AI 防错护栏，并维护目录外用户账本。
+- **定位**：MIT 开源纯协议型 Agent Skill（无必选运行时脚本或检索 API Key），聚焦反向寻名与 Prompt 编译器（核验静默前提与防过度设计），目录外账本协议拆至 `skills/bear-concept/references/playbook-protocol.md` 按需加载。
 - **隐性硬约束**：
   1. **状态严禁入包**：个人与项目账本只允许写向 `<workspace>/.agents/bear-concept.md` 或 `${DSH_AGENTS_HOME:-~/.agents}/user-data/bear-concept/playbook.md`，严禁写入 `skills/bear-concept/` 安装目录。
   2. **Frontmatter 预算**：`skills/bear-concept/SKILL.md` 顶部 `---` 块总长须 `< 480` 字符，且版本号与 `plugin.json`、`.claude-plugin/plugin.json` 严格一致。

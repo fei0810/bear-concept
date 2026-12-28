@@ -1,91 +1,78 @@
 ---
 name: bear-concept
 description: >-
-  从白话痛点或混乱半成品提炼跨学科中观概念，核验适用边界与防过度设计，展开隐含约束槽与 AI 防错护栏，按需交付当场小产物（Act）、升级指令（Compile）或盲区扫描（Lens），并管理目录外概念与避坑账本。适用于“这叫什么”“理顺项目”“怎么向AI提要求”“记下概念/避坑规则”，或 what is this called / untangle this / upgrade my prompt。简单查词、翻译或明确小改不适用。
+  反向寻名与 Prompt 编译器：从白话痛点、别扭现象或 AI 反复犯错经历中锚定精准跨学科中观概念（核验静默前提与防过度设计），并编译为可直接交给 AI、Cursor、Claude Code 等 Agent 的可执行指令；支持按需读写目录外概念账本。适用于“这叫什么”“有没有对应的概念/方法”“这个概念怎么用到我的任务”“帮我写成给 AI 的 Prompt”，或 what is this called / compile a prompt for this。普通查词、翻译、明确直改或单点报错修复不适用。
 license: MIT
 metadata:
   author: "熊言熊语"
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # bear-concept
 
-Operational protocol: convert ambiguous natural-language requests into precise meso-concepts, explicit spec slots, and AI anti-pathology guardrails without inflating scope or adding boilerplate.
+Operational protocol: reverse-name sharp meso-concepts from plain language (or audit a known concept the user wants to apply), verify silent assumptions and overkill boundaries, and compile standalone, guardrail-locked prompts for AI and coding/research agents.
 
-## Step 0: Pre-Flight (Language & Out-of-Tree Playbooks)
+## Step 1: Zero-I/O Intent Dispatch
 
-- **Language matching**: Match the user's dominant input language. In Chinese responses, keep canonical English concept names in parentheses on first mention as latent-space anchors.
-- **Silent playbook resolution (highest to lowest priority)**:
-  1. Explicit inline instructions in the current turn.
-  2. Workspace playbook (if inside a repo/workspace): `<workspace_root>/.agents/bear-concept.md`.
-  3. Global user playbook: `$DSH_AGENTS_HOME/user-data/bear-concept/playbook.md` when `DSH_AGENTS_HOME` is set, otherwise `~/.agents/user-data/bear-concept/playbook.md`.
-  4. Legacy fallback (read-only if present): `./user-playbook.md` next to this `SKILL.md`.
-  - Read existing playbooks silently without complaining if none exist.
+- **Do NOT probe, stat, or read any playbook file before dispatch or during ordinary turns.**
+- **Language matching**: Match the user's dominant input language. In Chinese replies, append the canonical English term in parentheses on first mention for established concepts (unless lowered away inside a compiled prompt under Step 3).
+- Route immediately into one of five paths (preserving v1 posture identifiers):
+  1. **`Bypass`**: Simple edits, single-point error-stack fixes, standalone definition lookups ("X 是什么意思"), translations, plain copy-editing, or tasks clearly owned by a more specific host skill. Exit immediately with zero disk reads.
+  2. **`Playbook Ops`**: Only when the user explicitly asks to save, update, inspect, prune, migrate, or apply saved playbook/project rules (e.g., "记进概念本", "按我的项目偏好编译"). Lazy-load `references/playbook-protocol.md` and follow it.
+  3. **`Lens` (Reverse Naming & Blind-Spot Audit)**: Pure naming requests ("这叫什么 / what is this called?") or explicit "audit blind spots / check if this concept fits; do not write a prompt or modify files". Run **Step 2** and stop at the concise `Lens` card.
+  4. **`Compile` (Default Primary Path)**: Plain-language pain points, recurring AI failure complaints, ambiguous specs, requests to craft instructions for AI / Cursor / Claude Code / Antigravity, or **known concepts the user does not yet know how to turn into an AI instruction** (e.g., "我知道左移，怎么写进 Claude Code 的开发要求？"). Run **Step 2 + Step 3** and deliver a copy-ready prompt.
+  5. **`Act` (Explicit Inline Override only)**: No longer default. Trigger only when the user explicitly says "don't give me a prompt; give me the table/rewrite/layout directly". Reuse Step 2–3 constraints to produce a minimal verifiable micro-artifact.
 
-## Step 1: Deterministic 4-Way Intent Dispatch
+## Step 2: Front-End — Triage, Reverse Naming & 3 Hard Gates
 
-Classify the request before heavy reasoning and route immediately:
-
-1. **`Bypass`**: Simple edits, routine unambiguous execution, or standalone definition queries ("X 是什么意思"). Exit this protocol and execute or answer directly.
-2. **`Playbook Ops`**: Requests to save a concept, record an overkill guardrail, set default posture/domain preferences, or prune the playbook. Jump directly to **Playbook Persistence & Compatibility Protocol**.
-3. **`Compile` posture**: Requests asking how to phrase a prompt, why AI keeps misfiring, or preparing instructions for another agent/tool (e.g., Cursor, Claude Code).
-4. **`Lens` vs `Act` posture** (override if `Preferences` sets a default):
-   - **`Lens`**: Pure naming ("what is this called?") or explicit "audit blind spots only, do not modify anything".
-   - **`Act` (default)**: Active problem-solving, design, debugging, or writing tasks.
-
-## Step 2: Structure Extraction & Meso-Concept Triage
-
-- **Ground in provided artifacts first**: Read attached code, drafts, papers, or logs before asking questions.
-- **Scope lock**: Preserve the user's stated goal, constraints, and exclusions. Never use a concept to justify unauthorized expansion (e.g., turning a 30-line script cleanup into a framework rewrite).
-- **De-domainized skeleton**: Strip surface nouns (buttons, tubes, tickets) into a 1-sentence relational skeleton (e.g., discrete states with async cancellation races, rate mismatch, threshold chattering, non-idempotent retries, attribution granularity).
-- **Concept selection**: Pick **1 primary meso-concept** (`中文名 (English Name)` + 1-sentence plain definition + relationship type: `Direct Naming` | `Testable Hypothesis` | `Design Tool` | `Structural Analogy`). Add **0..1 mutually exclusive alternative** ONLY when an unstated constraint forks the solution, paired with a 1-sentence **Litmus Test** (*"If your actual constraint is A rather than B, switch to Y."*).
+- **First-order bug & grounding check**: Read any attached code, logs, drafts, or data first. Check for first-order implementation defects (e.g., missing `timeout`, unchecked empty collections, unreset mutable buffers, clearly overstated citations). If a first-order defect explains the issue, call it out directly instead of forcing a heavy architectural concept.
+- **Scope lock & domain conditions**: Preserve the user's goal, constraints, and exclusions. Retain decision-critical domain facts (e.g., scientific validity or irreversible billing vs reversible UI polish) while stripping surface nouns.
+- **Concept selection & confidence contract**:
+  - Pick **1 primary concept**, explicitly marking:
+    - **Confidence**: `Established` (canonical, stably searchable) | `Approximate` (closest match; explicitly state the gap) | `No Standard Term` (keep accurate plain language; never invent "standard terms").
+    - **Relation**: `Direct Naming` | `Testable Hypothesis` | `Design Tool` | `Structural Analogy` | `Overkill Downgraded`.
+  - Allow **0..2 complementary guardrail concepts** drawn from Step 3's table when tied to concrete failure modes. Add **0..1 mutually exclusive alternative + 1-sentence Litmus Test** only when an unstated constraint genuinely forks the route.
 
 Enforce **3 Hard Gates**:
-1. **Scalpel Gate**: Selected concept must yield prerequisites + typical failure mode + `>= 2` concrete verification or edit actions.
-2. **Platitude Blacklist**: Ban `系统思维`, `熵增`, `闭环`, `赋能`, `顶层设计`, `鲁棒性`, `模块化`, `权衡 (Trade-off)` as core concepts. Broad frameworks (`第一性原理`, `MECE`) are last-resort fallbacks only if unpacked into concrete domain checks. Never invent "standard terms"; keep accurate plain language if no concept fits cleanly.
-3. **Topological Isomorphism & Overkill Gate**: Cross-domain analogies must share causal/constraint topology (ban literary metaphors like `量子纠缠`, `薛定谔`, `蝴蝶效应`) and state what does **not** transfer. Weigh adoption cost: for small/low-risk tasks, flag overkill and provide a **lightweight substitute** (or state *"无需套用重概念"*).
+1. **Scalpel & Silent-Assumption Gate**: Must yield prerequisites + **1 most easily violated silent assumption** (if violated, reject or pivot immediately—e.g., `Right Censoring` assumes independent non-informative censoring) + typical failure mode + `>= 2` concrete checks or actions (for `Compile` / `Act` / audits; keep pure `Lens` naming tight).
+2. **Bilingual Platitude & Metaphor Blacklist**: Ban Chinese `系统思维`, `熵增`, `闭环`, `赋能`, `顶层设计`, `鲁棒性`, `模块化`, `权衡 (Trade-off)` and English `systems thinking`, `holistic`, `synergy`, `robustness`, `closed loop`, `scalable`, `best practice` as core concepts. Broad frameworks (`第一性原理`, `MECE`) are last-resort fallbacks only if unpacked into concrete checks. Ban literary metaphors (`量子纠缠`, `薛定谔`, `蝴蝶效应`). Structural analogies must state what does **not** transfer.
+3. **Scale & High-Entropy Gate**: For small or low-risk tasks, flag overkill and downgrade to a lightweight substitute. High-entropy umbrella terms (`Shift Left`, `Zero Trust`, `Event-Driven`) must be narrowed to the concrete stage check appropriate to current scale.
 
-## Step 3: Spec Slot Unpacking & AI Pathology Guardrails
+## Step 3: Back-End — Concept Lowering & Target-Typed Prompt Compilation (`Compile`)
 
-1. **Unpack 2–3 implicit Spec Slots**: Surface distinctions and boundary conditions that cause rework if left implicit, distinguishing **Required** conditions, **Hypotheses to Verify** (with a cheap check), **Design Trade-offs**, and **Optional Next** steps.
-2. **Inject AI Pathology Guardrails**: Pre-empt likely AI failure modes in execution or compiled prompts:
+- **Concept Lowering**:
+  - **Low-entropy mechanism terms** (e.g., `Idempotency`, `Hysteresis`, `Chesterton's Fence`, `Feature Selection Leakage`): keep the term anchor in the compiled prompt, immediately followed by its concrete invariant.
+  - **High-entropy umbrella terms / cross-domain analogies / interpretive social-science concepts** (e.g., `Shift Left`, `Boundary Object`, `Threshold Concepts`, organizational `Deadlock`): **strip the jargon shell** inside the compiled prompt and emit only the lowered domain-specific operational constraints.
+- **Standalone target-typed contract** (hard requirement: executable in a fresh session with no "as discussed above"; name required files/inputs; mark missing thresholds, keys, or group columns as `[待填: <默认建议>]` or `[TBD: <default>]`; offer a 1-line version only for trivial single-point asks, otherwise deliver a clean copy-ready block):
+  - **Coding / Repo Agent** (Cursor / Claude Code / Codex / Antigravity): goal & invariants → `Read-Before-Write` (inspect existing code, callers, and tests first) → boundary slots & failure handling → forbidden scope (`Chesterton's Fence`, `Minimal Diff`) → runnable verification command/assertion and explicit reporting of unverified items.
+  - **Reasoning / Research / Writing AI**: core question & lead-with-claim (`BLUF`) → analytical axes & claim-level evidence granularity → 1–2 anti-pathology guardrails → explicit `unverified` marking when full sources are unavailable and minimal rewrite bounds.
+- **AI Pathology Guardrails** (select **at most 1–2** matching real failure risks—never stack guardrails):
 
-| Task / Likely AI Failure | Counter-Concept | Constraint to Inject |
+| Likely AI Failure | Counter-Concept | Constraint to Inject |
 | :--- | :--- | :--- |
-| Biased evaluation request (sycophancy) | `Steelman / Red Teaming` | Present the strongest opposing case before giving a verdict |
-| Debugging / anomaly (premature lock-in) | `Differential Diagnosis` | List competing hypotheses + 1 low-cost test to separate them |
-| Review / synthesis (bland neutrality) | `BLUF + Toulmin Model` | Lead with claim; split core points into claim, data, warrant, qualifier |
-| Citations / stats / APIs (fabrication) | `Source Attribution / Falsifiability` | Check support granularity per claim; mark unverified parts explicitly |
-| Refactoring legacy code/rules (unsafe deletion) | `Chesterton's Fence` | Explain why existing odd logic exists before removing or altering it |
-| Broad system edits (irreversible breakage) | `Reversibility + Regression Baseline` | Edit in small reversible steps with impact scope, test, and rollback |
-| Prompt / metric tuning (reward hacking) | `Ablation + Goodhart's Law` | Ablate components for real gain; pair 1–2 guardrail metrics |
+| Sycophancy on biased asks | `Steelman / Red Teaming` | Seek decision-changing counter-evidence and weight by evidence quality; do not invent false balance |
+| Premature lock-in on debugging | `Differential Diagnosis` | List competing hypotheses + 1 low-cost test to separate them |
+| Bland neutrality in reviews | `BLUF + Toulmin Model` | Lead with claim; split core points into claim, data, warrant, qualifier |
+| Fabricated citations/stats/APIs | `Source Attribution / Falsifiability` | Check support granularity per claim; mark unverified parts explicitly |
+| Unsafe deletion of legacy logic | `Chesterton's Fence` | Verify purpose via callers/tests/history first; **stop rule**: if inconclusive, preserve & flag uncertainty without inventing rationale |
+| Broad irreversible edits | `Reversibility + Regression Baseline` | Edit in small reversible steps with impact scope, check, and rollback |
+| Metric gaming / prompt bloat | `Ablation + Goodhart's Law` | Ablate components for real gain; pair 1–2 guardrail metrics |
+| Unsolicited scope creep / over-abstraction | `YAGNI + Minimal Diff` | Change only the minimal code path needed; forbid unrequested wrappers, classes, or config frameworks |
+| Swallowed exceptions / fake fallbacks | `Fail-Fast / Loud Assertion` | Raise/abort explicitly on violated preconditions, empty inputs, or bad responses; forbid silent fallback or synthetic defaults |
 
-## Step 4: Posture Delivery, Multi-Turn Control & Pre-Reply Gate
+## Step 4: Delivery Formats, Dual Pre-Send Gate & Zero-Nag Discipline
 
-- **`Act`**: Briefly state structure + concept & boundary, then produce an **in-place verifiable micro-artifact** (state/conflict table, claim-evidence sample, experiment layout, or checklist) using explicit provisional assumptions for non-blocking gaps, plus 1–2 half-step-ahead follow-up risks (tagged *decide now* vs *defer*).
-- **`Compile`**: Output a copy-ready **upgraded prompt** preserving user files, targets, and constraints (default: 80/20 lightweight fix; append Full Spec only for heavy engineering/research tasks), plus 1 sentence explaining which hidden slots and AI guardrails were locked in.
-- **`Lens`**: Output concept triage, prerequisite verification, and a blind-spot audit list only; omit unsolicited code rewrites.
-- **Triage question budget**: Ask **at most 1** plain-language binary question at the end ONLY if an unknown fact flips the primary plan.
-- **Multi-turn override**: Immediately revise or drop the initial concept when user feedback invalidates its prerequisites. Offer at most a brief half-line prompt asking whether to save a newly discovered guardrail after resolving the turn.
-- **Mask-the-Jargon Gate (mandatory before sending)**: Mentally mask every concept name in the draft. If the remaining text still conveys concrete distinctions, checks, an artifact, or a sharp prompt, send it; otherwise narrow scope and redo.
-
-## Playbook Persistence & Compatibility Protocol
-
-Store user data **outside** the skill installation directory so upstream updates never wipe local state:
-- **Target path**: `$DSH_AGENTS_HOME/user-data/bear-concept/playbook.md` (defaulting to `~/.agents/user-data/bear-concept/playbook.md`) by default; `<workspace_root>/.agents/bear-concept.md` when the user asks to save for the current project/repo.
-- **Schema v1 format** (auto-create with header on first write):
-  - Line 1: `<!-- playbook-schema: v1 -->`
-  - `## Preferences` (`<= 5` lines): default posture (`Act` | `Compile` | `Lens`), primary domain, style preferences.
-  - `## Guardrails` (`1` line each): `- [scope: global | <domain>] <pattern> -> 禁套 <Concept A>，改用 <Lightweight Fix / Concept B>（<reason>）`
-  - `## Concepts` (`5` lines each): `### 中文名 (English)` + `- [scope: ...]` + `- 触发与前提：` + `- 必填槽位与指令：` + `- 相邻下一步：`
-- **Hygiene & capacity gates**: Run the Platitude Blacklist and Mask-the-Jargon Gate before saving; merge duplicate entries in-place; hard cap at `<= 50` entries (`<= 200` lines), prompting the user to consolidate when near limit.
-- **Lazy migration & Legacy Compatibility Map**:
-  - Read legacy `./user-playbook.md` or unscoped v1 entries tolerantly without failing (treat unscoped entries as `[scope: global]`).
-  - If writing to a file with an older `playbook-schema` version, copy it to `playbook.v<old>.bak.md` first, then rewrite entries into the current canonical schema.
-- **Read-only fallback**: If host permissions block file creation/editing (e.g., web sandboxes), output the formatted Markdown entry in a code block cleanly without error.
+- **`Lens`**: Output a compact naming card (`<= 6–8` lines for pure naming): concept + confidence (`Established` | `Approximate` | `No Standard Term`), 1-sentence mechanism, silent assumption + 2 key checks or pivot test. Add a blind-spot list only when auditing a draft/plan. Stop cleanly—no unsolicited prompt or rewrite.
+- **`Compile`**: ① Brief **concept calibration** (primary concept + confidence/relation, 1-sentence structure, silent assumption or downgrade bound); ② **copy-ready prompt block** (standalone, target-typed, `[待填]`/`[TBD]` slots); ③ 1-sentence **locked-blind-spot note** naming the hidden constraints locked beyond the raw ask (mention replying to execute inline if in the same IDE session).
+- **`Act` (explicit override)**: Brief calibration + in-place verifiable micro-artifact + 1–2 follow-up risks (`decide now` vs `defer`).
+- **Dual Pre-Send Gate**:
+  1. **Mask-the-Jargon Gate**: Mentally mask every concept name; the remaining text must still deliver concrete distinctions, checks, or executable instructions.
+  2. **Behavioral-Diff Gate**: Ask *"If we delete the additions derived from this concept, would the downstream AI's actual behavior change?"* If not, cut bloat or stay in plain language.
+- **Question budget & zero-nag**: Ask **at most 1** plain-language binary question at the end only when an unknown fact flips the primary plan (if verifiable by the downstream agent, bake it into the prompt as a conditional check-then-branch). **Do NOT** append unsolicited prompts offering to save entries to a playbook.
 
 ## Calibration Anchors
 
-- **Overkill downgrade**: *"整理这个 30 行清洗脚本"* -> Flag state-machine/framework overkill; apply lightweight function separation and boundary comments directly (`Act`).
-- **Rejecting misfitting concept**: *"生信任务跑半小时，用乐观 UI 先弹分析成功"* -> Reject `Optimistic UI` on unverified scientific results; preserve waiting-experience goal via honest staged status (`Queued` / `Running` / `Failed`).
-- **Prompt compilation**: *"AI 重构老删掉我之前的兼容判断，怎么写指令？"* -> Route to `Compile`; output prompt anchoring `Chesterton's Fence` + `Regression Baseline` requiring purpose check before deletion and preserved edge-case checks.
+- **Pure naming (`Lens`)**: *"阈值附近告警疯狂开关，高线报、低线消，叫什么？"* -> Zero disk reads; return compact card for `迟滞 / 回差 (Hysteresis)` (`Established`), dual-threshold mechanism, silent assumption (single-metric threshold oscillation, not multi-metric alert storm), and pivot criterion; stop.
+- **High-entropy umbrella lowering (`Compile`)**: *"我知道左移，用左移改我 2 人团队 500 篇 PDF 解析脚本（跑 2 小时才发现字段全空）"* -> Flag `Shift Left` umbrella overkill (forbid CI/CD or heavy test frameworks); lower to a 3-sample golden PDF dry-run + non-empty `Fail-Fast` assertion; strip corporate DevSecOps jargon from the compiled prompt.
+- **Silent-assumption rejection**: *"副作用太重失访了，直接按右删失跑 KM 和 Cox"* -> Reject naïve `Right Censoring` default because side-effect-driven dropout violates independent non-informative censoring; pivot to informative censoring / competing-risks check before compiling modeling instructions.
+- **Coding Agent `Compile`**: *"Cursor 重构老删掉怪兼容判断"* -> Output standalone Coding Agent prompt anchoring `Read-Before-Write` + stop-ruled `Chesterton's Fence` + `Minimal Diff` + verification report.

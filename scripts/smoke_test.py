@@ -22,40 +22,69 @@ def test_skill_protocol_and_frontmatter() -> None:
     assert fm is not None, "Missing YAML frontmatter"
     assert len(fm.group(0)) < 480, f"Frontmatter too long: {len(fm.group(0))} >= 480"
 
-    # Required 4-way dispatch, 3 hard gates, playbook out-of-tree contract, and blacklist terms
+    plugin_ver = json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+    ver_m = re.search(r'^\s*version:\s*["\']?([^"\'\r\n]+)["\']?\s*$', fm.group(1), re.M)
+    assert ver_m and ver_m.group(1).strip() == plugin_ver, f"Frontmatter version drift vs plugin.json ({plugin_ver})"
+
+    # Required 5-path dispatch, hard gates, lowering, compiler contract, and lazy-load pointer
     required_anchors = [
         "`Bypass`",
         "`Playbook Ops`",
         "`Compile`",
         "`Lens`",
         "`Act`",
-        "Scalpel Gate",
-        "Platitude Blacklist",
-        "Topological Isomorphism & Overkill Gate",
+        "references/playbook-protocol.md",
+        "Zero-I/O Intent Dispatch",
+        "Scalpel & Silent-Assumption Gate",
+        "Concept Lowering",
         "Mask-the-Jargon Gate",
-        "<!-- playbook-schema: v1 -->",
-        "DSH_AGENTS_HOME",
-        "~/.agents/user-data/bear-concept/playbook.md",
+        "Behavioral-Diff Gate",
+        "Read-Before-Write",
+        "Fail-Fast",
+        "Minimal Diff",
     ]
     for anc in required_anchors:
         assert anc in txt, f"SKILL.md missing required protocol anchor: {anc}"
 
-    for platitude in ("系统思维", "熵增", "闭环", "赋能", "顶层设计", "鲁棒性", "模块化"):
+    for platitude in (
+        "系统思维", "熵增", "闭环", "赋能", "顶层设计", "鲁棒性", "模块化",
+        "systems thinking", "holistic", "synergy", "robustness", "closed loop", "scalable", "best practice",
+    ):
         assert platitude in txt, f"Platitude Blacklist missing '{platitude}'"
     for metaphor in ("量子纠缠", "薛定谔", "蝴蝶效应"):
         assert metaphor in txt, f"Banned literary metaphor missing '{metaphor}'"
 
+    playbook_ref = REPO_ROOT / "skills/bear-concept/references/playbook-protocol.md"
+    assert playbook_ref.is_file(), "Missing references/playbook-protocol.md"
+    pb_txt = playbook_ref.read_text(encoding="utf-8")
+    for anc in (
+        "<!-- playbook-schema: v1 -->",
+        "DSH_AGENTS_HOME",
+        "~/.agents/user-data/bear-concept/playbook.md",
+        "playbook.v<old>.bak.md",
+        "Install directory is strictly read-only",
+        "No silent project-to-global escalation",
+    ):
+        assert anc in pb_txt, f"playbook-protocol.md missing required anchor: {anc}"
+
 
 def test_eval_suite_and_dist_package() -> None:
     cases_txt = (REPO_ROOT / "evals/cases.md").read_text(encoding="utf-8")
-    ids = set(re.findall(r"\|\s*([RBES]\d{2})\s*\|", cases_txt))
-    assert len(ids) == 32, f"Expected 32 eval case IDs in evals/cases.md, found {len(ids)}: {sorted(ids)}"
+    assert "v1.1.0" in cases_txt.splitlines()[0], f"evals/cases.md header missing v1.1.0: {cases_txt.splitlines()[0]}"
+    ids = set(re.findall(r"\|\s*([RBESC]\d{2})\s*\|", cases_txt))
+    assert len(ids) == 36, f"Expected 36 eval case IDs in evals/cases.md, found {len(ids)}: {sorted(ids)}"
 
     dist_pkg = REPO_ROOT / "dist/bear-concept.skill"
     assert dist_pkg.is_file(), "dist/bear-concept.skill missing (run install_offline.py --pack-dist)"
     with zipfile.ZipFile(dist_pkg, "r") as zf:
         names = zf.namelist()
-        assert "bear-concept/SKILL.md" in names and "bear-concept/LICENSE" in names, names
+        for required_name in (
+            "bear-concept/SKILL.md",
+            "bear-concept/LICENSE",
+            "bear-concept/agents/openai.yaml",
+            "bear-concept/references/playbook-protocol.md",
+        ):
+            assert required_name in names, f"dist package missing {required_name}: {names}"
         for n in names:
             assert not n.startswith("/") and ".." not in n, f"Unsafe zip member path: {n}"
 

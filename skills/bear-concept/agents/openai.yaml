@@ -1,4 +1,4 @@
 interface:
-  display_name: "Bear Concept · 概念杠杆"
-  short_description: "Extract sharp meso-concepts, hidden constraints, and AI guardrails from plain language"
-  default_prompt: "Use $bear-concept to identify the core meso-concept behind this problem, check overkill boundaries, and lock in hidden constraints."
+  display_name: "Bear Concept · 反向寻名与指令编译"
+  short_description: "Reverse-name sharp meso-concepts and compile guardrail-locked prompts for AI agents"
+  default_prompt: "Use $bear-concept to reverse-name the concept behind this problem (with confidence and silent assumptions) and compile a copy-ready prompt locking in hidden constraints and AI guardrails."

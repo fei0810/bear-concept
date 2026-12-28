@@ -105,6 +105,7 @@ def verify_bundle(repo_dir: Path) -> Path:
         skill_dir / "LICENSE",
         skill_dir / "SKILL.md",
         skill_dir / "agents" / "openai.yaml",
+        skill_dir / "references" / "playbook-protocol.md",
     ]
     for p in required:
         if not p.is_file():
@@ -138,10 +139,21 @@ def verify_bundle(repo_dir: Path) -> Path:
 
     dist_pkg = repo_dir / "dist" / f"{SKILL_NAME}.skill"
     if dist_pkg.is_file():
+        expected_hashes = _tree_hashes(skill_dir)
+        zip_hashes: Dict[str, str] = {}
+        prefix = f"{SKILL_NAME}/"
         with zipfile.ZipFile(dist_pkg, "r") as zf:
-            z_skill = zf.read(f"{SKILL_NAME}/SKILL.md")
-        if hashlib.sha256(z_skill).hexdigest() != _sha256_file(skill_dir / "SKILL.md"):
-            raise ValueError(f"dist/{SKILL_NAME}.skill SKILL.md drifted from skills/{SKILL_NAME}/SKILL.md (run --pack-dist).")
+            for info in zf.infolist():
+                if info.is_dir():
+                    continue
+                if not info.filename.startswith(prefix):
+                    raise ValueError(f"Unexpected entry in dist/{SKILL_NAME}.skill: {info.filename}")
+                rel = info.filename[len(prefix):]
+                zip_hashes[rel] = hashlib.sha256(zf.read(info.filename)).hexdigest()
+        if zip_hashes != expected_hashes:
+            raise ValueError(
+                f"dist/{SKILL_NAME}.skill drifted from skills/{SKILL_NAME}/ (run --pack-dist)."
+            )
     return skill_dir
 
 

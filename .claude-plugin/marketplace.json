@@ -7,7 +7,7 @@
     {
       "name": "bear-concept",
       "source": "./",
-      "description": "从日常白话中抽离精准中观概念、展开约束槽位并提升与 AI 协作效率的开源 Agent Skill，内置三姿态路由与目录外升级兼容账本。"
+      "description": "面向 AI 协作的反向寻名与 Prompt 编译器：核验静默前提与防过度设计，编译独立可用的 Agent 指令，按需加载目录外升级兼容账本。"
     }
   ]
 }
