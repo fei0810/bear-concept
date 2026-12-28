@@ -6,7 +6,7 @@ Load this reference **on demand only** when `SKILL.md` routes to `Playbook Ops` 
 
 - **No speculative I/O**: Never probe, stat, or read playbook files during ordinary `Bypass`, `Lens`, `Compile`, or `Act` turns unless the user explicitly references their playbook or saved preferences.
 - **Explicit attribution**: Whenever loaded playbook entries actually influence a reply, print one transparent line at the very top of the response:
-  `> [Playbook applied: <path-or-filename> · <matched preference or guardrail>]`
+  `> [Playbook applied: <path-or-filename> | <matched preference or guardrail>]`
 
 ## 2. Out-of-Tree Paths & Merge Semantics
 

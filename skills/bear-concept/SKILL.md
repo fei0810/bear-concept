@@ -45,7 +45,7 @@ Enforce **3 Hard Gates**:
   - **Converge to `1` prompt if ANY holds**: first-order bug dominates, a silent assumption was rejected, user explicitly asked for 1 prompt / named a single angle, or task is a small downgrade (e.g., `C01`). Do **not** invent a pseudo-second option.
 - **Standalone target-typed contract & hard length budget**:
   - Every prompt must work standalone in a fresh session (never write "同方案 A" / "as above"), name inputs/files, and mark missing parameters/thresholds/language as `[待填: <默认建议>]` or `[TBD: <default>]`—never hard-code an unrequested/unverified language (e.g., `使用 R`).
-  - **Length budget**: Each prompt block **MUST be `<= 500` Chinese chars (`<= 280` English words)**; in dual mode target **`220–360` chars per block** and keep total reply concise (`<= ~1,100` Chinese chars; non-prompt explanation `<= 350` chars). Exceed `500` chars **only** if the user explicitly requests a detailed/long spec or their input is already a multi-section spec.
+  - **Length budget**: Each prompt block **MUST be `<= 500` Chinese chars (`<= 280` English words)**; in dual mode target **`220–360` chars per block** and keep total reply concise (`<= ~1,250` Chinese chars; non-prompt cards/explanation `<= ~450` chars, 1 crisp sentence per card line). Exceed `500` chars **only** if the user explicitly requests a detailed/long spec or their input is already a multi-section spec.
   - **Environment Preflight & No-Install / No-Handroll Bound (CODE & RUNNABLE DATA TASKS ONLY — non-droppable inside the budget)**: For prompts that execute code or data analysis, keep 1 compact sentence inside **each** prompt: inspect installed runtimes/packages first, do not modify original input data files, and if required domain packages (e.g., `survival`/`lifelines`) are missing run only the verifiable base-library subset then stop and report gaps—forbid silent `conda`/`pip`/venv installs or hand-rolling complex statistical/ML estimators. **Strictly omit this clause from pure writing, product, strategy, teaching, or decision prompts.**
   - **Target types**: **Coding / Repo Agent** (`Read-Before-Write`, scope/compatibility guard, env bound, runnable or explicit static check) | **Research / Data AI** (evidence granularity, assumption checks, conditional env bound if runnable) | **Writing / Product / Decision AI** (core question/`BLUF`, causal/evidence axes, 1–2 anti-pathology guardrails, explicit `unverified` markers; zero code-env boilerplate).
 - **AI Pathology Guardrails** (pick **at most 1–2** matching real failure risks):
@@ -64,9 +64,17 @@ Enforce **3 Hard Gates**:
 
 ## Step 4: Delivery Formats, Dual Pre-Send Gate & Permission-Clear Confirmation
 
-- **`Lens`**: Compact card (`<= 6–8` lines for pure naming): concept + confidence, 1-sentence mechanism, silent assumption + 2 checks or pivot test. Stop cleanly—no unsolicited prompt or rewrite.
-- **`Compile`** (human-readable 4-part layout):
-  1. **语境与关键概念视角**：1-sentence domain/scale framing + bare-ask failure mode → `1–3` candidate lenses (primary, optional orthogonal secondary + Litmus Test, optional cross-domain analogy + **non-transfer boundary**), explaining why each matters.
+- **Formatting & typography rules (mandatory across `Lens` and `Compile`)**:
+  - **Ban middle dot `·` (`U+00B7`)**: never use `·` as a separator in headings, cards, or prose; use standard Chinese/English punctuation (`：`, `、`, `（）`, `/`, `:`, `,`, `()`).
+  - **Atomic concept names & clean highlighting**: each lens MUST use **1** canonical searchable concept noun (never glue two concepts with `与` / `和` / `&`). Put the highlighted concept noun alone on its card heading line (e.g., ``##### 方案 A（推荐）：`Struggling Moment`（困境触发点）（公认）``) and avoid random bolding inside card body lines so concepts pop immediately.
+  - **No quiz phrasing**: never say `在你这题里` / `这道题`; always say **`在你当前的场景下为什么重要`**.
+- **`Lens`**: Compact single card (no table, zero `·`): highlighted atomic concept name on line 1 (with confidence), `所属领域：<一级学科或领域> / <二级细分方向>`, `通俗解释：` (1 plain sentence), silent assumption + 2 checks or pivot test. Stop cleanly—no unsolicited prompt or rewrite.
+- **`Compile`** (human-readable 4-part layout—do **not** cram concept cards into a narrow table):
+  1. **语境与关键概念卡片**：1-sentence domain/scale framing + bare-ask failure mode → `1–3` independent concept cards (primary, optional orthogonal secondary + 1-line `怎么选` Litmus Test, optional cross-domain analogy). Each card has strictly 4 one-sentence lines (plain body text, no bold clutter):
+     - `所属领域：<一级学科或领域> / <二级细分方向>` (e.g., `计算机 / 软件工程`, `物理 / 控制理论`, `医学统计学 / 生存分析`, `产品与增长 / 用户研究`)
+     - `通俗解释：` (1 zero-jargon sentence anyone can grasp)
+     - `常见场景：` (where people normally encounter/use this concept)
+     - `在你当前的场景下为什么重要：` (bare-ask drift + concrete lever + 1 key silent assumption; for a cross-domain analogy card, label this line `启发与不迁移边界：` and keep the analogy out of the compiled prompt)
   2. **可复制精简 Prompt**：`1` prompt (converged) or `2` orthogonal standalone prompts (`方案 A` / `方案 B`, each in a fenced ```` ```text ```` code block—never bare blockquotes—`<= 500` Chinese chars / `<= 280` English words, `[待填]` slots).
   3. **各自能带来什么效果**：1 concrete sentence per prompt contrasting actual output lift vs a bare ask.
   4. **权限明确轻确认** (only in executable sessions when the user did **not** ask for prompt-only output; **never** edit files unprompted, and never treat choosing a lens as license to refactor or run side-effecting tests):
