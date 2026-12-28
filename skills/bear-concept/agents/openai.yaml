@@ -1,4 +1,4 @@
 interface:
   display_name: "Bear Concept · 反向寻名与指令编译"
-  short_description: "Reverse-name sharp meso-concepts and compile guardrail-locked prompts for AI agents"
-  default_prompt: "Use $bear-concept to reverse-name the concept behind this problem (with confidence and silent assumptions) and compile a copy-ready prompt locking in hidden constraints and AI guardrails."
+  short_description: "Domain-agnostic concept framing and 1-2 concise guardrail-locked prompts (<=500 chars each)"
+  default_prompt: "Use $bear-concept to frame the domain context, surface 1-3 sharp concepts (optional cross-domain analogy with non-transfer boundary), explain why they matter, and compile 1-2 orthogonal <=500-char copy-ready prompts."

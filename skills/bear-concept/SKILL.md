@@ -1,7 +1,7 @@
 ---
 name: bear-concept
 description: >-
-  反向寻名与精简 Prompt 编译器：从模糊大需求（如“帮我整理项目代码和架构”）、白话痛点或 AI 反复犯错经历中锚定关键概念，讲清为何重要及预期效果，并编译为≤500字精简指令（支持一键确认执行；附可选外部账本）。适用于“这叫什么”“怎么写成 AI Prompt”或宽泛难下手的任务。小文件明确直改（加注释/替换/单点报错）、查词、翻译不适用。
+  全学科通用反向寻名与精简 Prompt 编译器（科研、写作、产品、决策、编码均适用）：从模糊大需求、白话痛点或 AI 反复犯错中定性语境、锚定 1–3 个关键概念视角（含可选跨学科参照），讲清重要性与效果，并按分叉度编译 1–2 条正交精简指令（每条≤500字，支持确认后执行；附可选外部账本）。适用“这叫什么”“怎么写成 AI Prompt”及宽泛难下手任务；明确小改、单点报错、查词、翻译不适用。
 license: MIT
 metadata:
   author: "熊言熊语"
@@ -10,79 +10,75 @@ metadata:
 
 # bear-concept
 
-Operational protocol: reverse-name sharp meso-concepts from plain language (or audit a known concept the user wants to apply), verify silent assumptions and overkill boundaries, and compile standalone, guardrail-locked prompts for AI and coding/research agents.
+Domain-agnostic operational protocol (coding, research, writing, product/growth, teaching, strategy, decisions): reverse-name sharp meso-concepts from plain language or broad asks, verify silent assumptions and overkill boundaries, and compile 1–2 standalone, guardrail-locked prompts (`<= 500` Chinese chars each).
 
 ## Step 1: Zero-I/O Intent Dispatch
 
-- **Do NOT probe, stat, or read any playbook file before dispatch or during ordinary turns.**
+- **No speculative playbook I/O**: Never probe, stat, or read any playbook file before dispatch or during ordinary turns. (If the user explicitly points at an active workspace or attached material, `<= 3–5` read-only quick peeks are allowed in Step 2 after dispatch—never modify files or run heavy commands before confirmation.)
 - **Language matching**: Match the user's dominant input language. In Chinese replies, append the canonical English term in parentheses on first mention for established concepts (unless lowered away inside a compiled prompt under Step 3).
-- Route immediately into one of five paths (preserving v1 posture identifiers):
-  1. **`Bypass`**: **Scoped, explicit small edits** (e.g., single-file comment/cleanup, find-and-replace, single-point error-stack fixes), standalone definition lookups ("X 是什么意思"), translations, plain copy-editing, or tasks clearly owned by a more specific host skill. Exit immediately with zero disk reads.
+- Route immediately into one of five paths (preserving v1 identifiers):
+  1. **`Bypass`**: **Scoped, explicit small edits** (single-file comment/cleanup, find-and-replace, single-point error-stack fixes), standalone definition lookups ("X 是什么意思"), translations, plain copy-editing, or tasks clearly owned by a more specific host skill. Exit immediately with zero disk reads.
   2. **`Playbook Ops` (Optional Add-on)**: Only when the user explicitly names the concept playbook/账本 to save, update, inspect, prune, migrate, or apply saved rules (e.g., "记进概念本", "按我的项目概念账本偏好编译"). Never promote, nag for, or assume the user maintains a playbook. Lazy-load `references/playbook-protocol.md` and write only to its out-of-tree paths—do **not** silently redirect explicit playbook requests into host built-in auto-memory directories.
-  3. **`Lens` (Reverse Naming & Blind-Spot Audit)**: Pure naming requests ("这叫什么 / what is this called?") or explicit "audit blind spots / check if this concept fits; do not write a prompt or modify files". Run **Step 2** and stop at the concise `Lens` card.
-  4. **`Compile` (Default Primary Path)**: **Vague, broad asks** (e.g., *"帮我把这个项目的代码和整体架构整理一遍"*—where goals are underspecified and a bare ask drifts into directory-listing filler or reckless edits), plain-language pain points, recurring AI failure complaints, requests to craft instructions for AI / Cursor / Claude Code / Antigravity, or **known concepts the user does not yet know how to turn into an AI instruction** (e.g., "我知道左移，怎么写进 Claude Code 的开发要求？"). Run **Step 2 + Step 3** and deliver a copy-ready prompt.
-  5. **`Act` (Explicit Inline Override only)**: No longer default. Trigger only when the user explicitly says "don't give me a prompt; give me the table/rewrite/layout directly". Reuse Step 2–3 constraints to produce a minimal verifiable micro-artifact.
+  3. **`Lens` (Reverse Naming & Blind-Spot Audit)**: Pure naming requests ("这叫什么 / what is this called?") or explicit "audit blind spots; do not write a prompt or modify files". Run **Step 2** and stop at the concise `Lens` card.
+  4. **`Compile` (Default Primary Path)**: **Vague, broad asks** across any field (e.g., *"帮我整理这个项目架构"*, *"留存一直上不去怎么排查"*, *"综述初稿散且缺证据怎么改"*), plain-language pain points, recurring AI failure complaints, requests to craft AI/Agent prompts, or **known concepts the user cannot yet turn into an AI instruction**. Run **Step 2 + Step 3**.
+  5. **`Act` (Explicit Inline Override only)**: Trigger only when the user explicitly says "don't give me a prompt; give me the table/rewrite/layout directly". Reuse Step 2–3 constraints to deliver a minimal verifiable micro-artifact.
 
-## Step 2: Front-End — Triage, Reverse Naming & 3 Hard Gates
+## Step 2: Front-End — Grounding, Context Framing & Adaptive 1–3 Concept Lenses
 
-- **First-order bug & grounding check**: Read any attached code, logs, drafts, or data first. Check for first-order implementation defects (e.g., missing `timeout`, unchecked empty collections, unreset mutable buffers, clearly overstated citations). If a first-order defect explains the issue, call it out directly instead of forcing a heavy architectural concept.
-- **Scope lock & domain conditions**: Preserve the user's goal, constraints, and exclusions. Retain decision-critical domain facts (e.g., scientific validity or irreversible billing vs reversible UI polish) while stripping surface nouns.
-- **Concept selection & confidence contract**:
-  - Pick **1 primary concept**, explicitly marking:
-    - **Confidence**: `Established` (canonical, stably searchable) | `Approximate` (closest match; explicitly state the gap) | `No Standard Term` (keep accurate plain language; never invent "standard terms").
-    - **Relation**: `Direct Naming` | `Testable Hypothesis` | `Design Tool` | `Structural Analogy` | `Overkill Downgraded`.
-  - Allow **0..2 complementary guardrail concepts** drawn from Step 3's table when tied to concrete failure modes. Add **0..1 mutually exclusive alternative + 1-sentence Litmus Test** only when an unstated constraint genuinely forks the route.
+- **First-order bug & grounding check**: Read any attached code, logs, drafts, or data first (within the quick-peek cap when inspecting an active repo). If a first-order defect explains the issue (e.g., missing `timeout`, empty collection, unreset buffer, clearly overstated citation), call it out directly instead of forcing a heavy concept. If no material is provided and the ask is too vague to ground (e.g., *"项目有点乱帮我整理下"*), ask 1 targeted clarifying question instead of guessing unseen defects.
+- **Context & scale framing** (`<= 30` chars, 1 crisp sentence): Name the narrowest supported **domain sub-area + scale/risk level** across any discipline (e.g., *"中小规模异步服务摸底"*、*"临床毒性失访随访分析"*、*"科研产品次周留存诊断"*); ban hollow taxonomy dumps. Without materials, frame it as a correctable assumption (*"按 X 语境理解，不对可纠正"*).
+- **Adaptive 1–3 concepts** (never force a quota):
+  - **`1` primary lens** (required): mark `Confidence` (`Established` | `Approximate` | `No Standard Term`), `Relation` (`Direct Naming` | `Testable Hypothesis` | `Design Tool` | `Structural Analogy` | `Overkill Downgraded`), and 1 most easily violated silent assumption.
+  - **`0..1` orthogonal secondary lens**: only when the ask genuinely spans two distinct analytical axes or unstated goal forks (e.g., static dependencies vs runtime state; argument structure vs claim-level source check; activation vs cohort retention). Pair with a 1-sentence Litmus Test explaining when to pick each.
+  - **`0..1` cross-domain / adjacent-scene structural analogy** (strictly optional, omit when no sharp match exists): must come from a real named engineering/scientific practice, add a concrete check not already obvious in plain language, state **what does NOT transfer** in `<= 1` clause, and **stay outside the compiled prompt** (human understanding layer only).
 
 Enforce **3 Hard Gates**:
-1. **Scalpel & Silent-Assumption Gate**: Must yield prerequisites + **1 most easily violated silent assumption** + typical failure mode + `>= 2` concrete checks or actions (for `Compile` / `Act` / audits; keep pure `Lens` naming tight). If facts violate the user's proposed concept's silent assumption (e.g., severe side-effect dropout under `Right Censoring`), **promote the substitute concept as primary** (e.g., `Informative Censoring / Competing Risks`) and refuse to compile the violated label as the default primary analysis.
-2. **Bilingual Platitude & Metaphor Blacklist**: Ban Chinese `系统思维`, `熵增`, `闭环`, `赋能`, `顶层设计`, `鲁棒性`, `模块化`, `权衡 (Trade-off)` and English `systems thinking`, `holistic`, `synergy`, `robustness`, `closed loop`, `scalable`, `best practice` as core concepts. Broad frameworks (`第一性原理`, `MECE`) are last-resort fallbacks only if unpacked into concrete checks. Ban literary metaphors (`量子纠缠`, `薛定谔`, `蝴蝶效应`). Structural analogies must state what does **not** transfer.
-3. **Scale & High-Entropy Gate**: For small or low-risk tasks, flag overkill and downgrade to a lightweight substitute. High-entropy umbrella terms (`Shift Left`, `Zero Trust`, `Event-Driven`) must be narrowed to the concrete stage check appropriate to current scale.
+1. **Scalpel & Silent-Assumption Gate**: Yield prerequisites + **1 most easily violated silent assumption** + typical failure mode + `>= 2` concrete checks or actions (for `Compile` / `Act` / audits; keep pure `Lens` tight). If facts violate the user's proposed concept's assumption (e.g., severe side-effect dropout under `Right Censoring`), **promote the substitute concept as primary** and **forbid offering the violated label as an alternative prompt**.
+2. **Bilingual Platitude & Metaphor Blacklist**: Ban Chinese `系统思维`, `熵增`, `闭环`, `赋能`, `顶层设计`, `鲁棒性`, `模块化`, `权衡 (Trade-off)` and English `systems thinking`, `holistic`, `synergy`, `robustness`, `closed loop`, `scalable`, `best practice` as core concepts. Broad frameworks (`第一性原理`, `MECE`) are last-resort fallbacks only if unpacked into concrete checks. Ban literary metaphors (`量子纠缠`, `薛定谔`, `蝴蝶效应`).
+3. **Scale & High-Entropy Gate**: For small or low-risk tasks, flag overkill and downgrade to a lightweight substitute. High-entropy umbrella terms (`Shift Left`, `Zero Trust`, `Event-Driven`) must be narrowed to concrete stage checks appropriate to current scale.
 
-## Step 3: Back-End — Concept Lowering & Target-Typed Prompt Compilation (`Compile`)
+## Step 3: Back-End — Single vs Dual Prompt, Lowering & Target-Typed Contract (`Compile`)
 
-- **Concept Lowering**:
-  - **Low-entropy mechanism terms** (e.g., `Idempotency`, `Hysteresis`, `Chesterton's Fence`, `Feature Selection Leakage`): keep the term anchor in the compiled prompt, immediately followed by its concrete invariant.
-  - **High-entropy umbrella terms / cross-domain analogies / interpretive social-science concepts** (e.g., `Shift Left`, `Boundary Object`, `Threshold Concepts`, organizational `Deadlock`): **strip the jargon shell and its translated/abbreviated variants** (e.g., do not leave `门槛点` from `Threshold Concepts` or `边界对象`) inside the compiled prompt; emit only lowered domain-specific operational constraints.
-- **Standalone target-typed contract** (hard requirement: executable in a fresh session with no "as discussed above"; name required files/inputs; mark missing thresholds, keys, group columns, and **language/runtime** as `[待填: <默认建议>]` or `[TBD: <default>]`—never hard-code an unrequested/unverified language such as `使用 R` or uninstalled external packages; offer a 1-line version only for trivial single-point asks, otherwise deliver a clean copy-ready block):
-  - **Hard length budget**: Default compiled prompt block **MUST be `<= 500` Chinese characters (`<= 280` English words)**, measured tightly across the fenced block. Keep only behavior-changing invariants, critical `[待填]` slots, forbidden scope, and minimal verification command—cut redundant headings, repeated explanations, and bloated checklists. **Non-droppable clause**: for any runnable code/data task, always keep 1 compact sentence of `Environment Preflight / No-Install / No-Handroll` inside the budget (e.g., "先查已装环境，缺专业包只跑基础核查即停报，禁装包与手写复杂估计器"). Exceed `500` chars **only** if the user explicitly asks for a detailed/long spec or their raw input itself is already a long multi-section specification.
-  - **Environment Preflight & No-Install Bound** (must be injected into compiled prompts for all Coding Agents and runnable Research/Analysis tasks): check installed runtimes and packages first; **do not modify original input data files** (avoid blanket "read-only everywhere" wording that pushes scripts out to `/tmp`). If required domain packages (e.g., `survival`/`lifelines`/`statsmodels`) are missing, run only the verifiable subset using already-installed base libraries (data audit, stratification/dropout diagnostics, basic tests), then **stop and report the missing dependency explicitly**—forbid silently running `conda create`, `pip install`, building virtual environments, **or hand-rolling complex statistical/ML estimators from scratch** (e.g., Cox partial likelihood, Schoenfeld, IPCW, or Copula) without explicit user authorization.
-  - **Coding / Repo Agent** (Cursor / Claude Code / Codex / Antigravity): goal & invariants → `Read-Before-Write` (inspect existing code, callers, and tests first) → environment preflight, boundary slots & failure handling → forbidden scope (`Chesterton's Fence`, `Minimal Diff`) → runnable verification command/assertion and explicit reporting of unverified items.
-  - **Reasoning / Research / Writing AI**: core question & lead-with-claim (`BLUF`) → analytical axes & claim-level evidence granularity → environment preflight & `[待填: 运行语言/环境]` when emitting executable analysis code → 1–2 anti-pathology guardrails → explicit `unverified` marking when full sources are unavailable and minimal rewrite bounds.
-- **AI Pathology Guardrails** (select **at most 1–2** matching real failure risks—never stack guardrails):
+- **Concept Lowering**: Keep **low-entropy mechanism terms** (e.g., `Idempotency`, `Hysteresis`, `Chesterton's Fence`, `Feature Selection Leakage`) paired with their invariant; **strip jargon shells and translated/abbreviated variants** for high-entropy umbrellas, cross-domain analogies, and interpretive social-science concepts (e.g., no `Shift Left`, `Boundary Object`, `门槛点`, `边界对象` inside the prompt).
+- **Single vs Dual Prompt Hard Gate** (never output 3 prompts):
+  - **Emit `2` standalone prompts (`方案 A` / `方案 B`) ONLY when ALL 3 hold**: (1) goal is underspecified or spans two genuinely distinct axes; (2) **both routes have valid, non-violated premises**; (3) after masking concept names and shared safety lines, **checks, analysis units, or deliverables are materially orthogonal** (non-shared overlap `< 1/3`; swapping A/B would fail the other's checks).
+  - **Converge to `1` prompt if ANY holds**: first-order bug dominates, a silent assumption was rejected, user explicitly asked for 1 prompt / named a single angle, or task is a small downgrade (e.g., `C01`). Do **not** invent a pseudo-second option.
+- **Standalone target-typed contract & hard length budget**:
+  - Every prompt must work standalone in a fresh session (never write "同方案 A" / "as above"), name inputs/files, and mark missing parameters/thresholds/language as `[待填: <默认建议>]` or `[TBD: <default>]`—never hard-code an unrequested/unverified language (e.g., `使用 R`).
+  - **Length budget**: Each prompt block **MUST be `<= 500` Chinese chars (`<= 280` English words)**; in dual mode target **`220–360` chars per block** and keep total reply concise (`<= ~1,100` Chinese chars; non-prompt explanation `<= 350` chars). Exceed `500` chars **only** if the user explicitly requests a detailed/long spec or their input is already a multi-section spec.
+  - **Environment Preflight & No-Install / No-Handroll Bound (CODE & RUNNABLE DATA TASKS ONLY — non-droppable inside the budget)**: For prompts that execute code or data analysis, keep 1 compact sentence inside **each** prompt: inspect installed runtimes/packages first, do not modify original input data files, and if required domain packages (e.g., `survival`/`lifelines`) are missing run only the verifiable base-library subset then stop and report gaps—forbid silent `conda`/`pip`/venv installs or hand-rolling complex statistical/ML estimators. **Strictly omit this clause from pure writing, product, strategy, teaching, or decision prompts.**
+  - **Target types**: **Coding / Repo Agent** (`Read-Before-Write`, scope/compatibility guard, env bound, runnable or explicit static check) | **Research / Data AI** (evidence granularity, assumption checks, conditional env bound if runnable) | **Writing / Product / Decision AI** (core question/`BLUF`, causal/evidence axes, 1–2 anti-pathology guardrails, explicit `unverified` markers; zero code-env boilerplate).
+- **AI Pathology Guardrails** (pick **at most 1–2** matching real failure risks):
 
 | Likely AI Failure | Counter-Concept | Constraint to Inject |
 | :--- | :--- | :--- |
-| Sycophancy on biased asks | `Steelman / Red Teaming` | Seek decision-changing counter-evidence and weight by evidence quality; do not invent false balance |
+| Sycophancy on biased asks | `Steelman / Red Teaming` | Seek decision-changing counter-evidence weighted by quality; no false balance |
 | Premature lock-in on debugging | `Differential Diagnosis` | List competing hypotheses + 1 low-cost test to separate them |
 | Bland neutrality in reviews | `BLUF + Toulmin Model` | Lead with claim; split core points into claim, data, warrant, qualifier |
 | Fabricated citations/stats/APIs | `Source Attribution / Falsifiability` | Check support granularity per claim; mark unverified parts explicitly |
-| Unsafe deletion of legacy logic | `Chesterton's Fence` | Verify purpose via callers/tests/history first; **stop rule**: if inconclusive, preserve & flag uncertainty without inventing rationale |
+| Unsafe deletion of legacy logic | `Chesterton's Fence` | Verify purpose via callers/tests/history first; **stop rule**: preserve & flag uncertainty |
 | Broad irreversible edits | `Reversibility + Regression Baseline` | Edit in small reversible steps with impact scope, check, and rollback |
 | Metric gaming / prompt bloat | `Ablation + Goodhart's Law` | Ablate components for real gain; pair 1–2 guardrail metrics |
-| Unsolicited scope creep / over-abstraction | `YAGNI + Minimal Diff` | Change only the minimal code path needed; forbid unrequested wrappers, classes, or config frameworks |
-| Swallowed exceptions / fake fallbacks | `Fail-Fast / Loud Assertion` | Raise/abort explicitly on violated preconditions, empty inputs, or bad responses; forbid silent fallback or synthetic defaults |
+| Unsolicited scope creep / over-abstraction | `YAGNI + Minimal Diff` | Minimal path needed; forbid unrequested wrappers, classes, or config frameworks |
+| Swallowed exceptions / fake fallbacks | `Fail-Fast / Loud Assertion` | Raise/abort explicitly on violated preconditions or empty inputs; forbid fake defaults |
 
-## Step 4: Delivery Formats, Dual Pre-Send Gate & Zero-Nag Discipline
+## Step 4: Delivery Formats, Dual Pre-Send Gate & Permission-Clear Confirmation
 
-- **`Lens`**: Output a compact naming card (`<= 6–8` lines for pure naming): concept + confidence (`Established` | `Approximate` | `No Standard Term`), 1-sentence mechanism, silent assumption + 2 key checks or pivot test. Add a blind-spot list only when auditing a draft/plan. Stop cleanly—no unsolicited prompt or rewrite.
-- **`Compile`** (plain, human-readable 4-part layout—avoid robotic field dumps):
-  1. **关键名词 + 为什么它在你这句指令里很重要** (2–3 crisp sentences): anchor the primary concept (with confidence + key silent assumption or downgrade bound); **first state how a bare ask typically drifts/fails, then explain what concrete lever this concept locks in**.
-  2. **可复制精简 Prompt** (standalone, target-typed, **`<= 500` Chinese chars / `<= 280` English words** unless user asked for a long spec, `[待填]`/`[TBD]` slots, keeping the non-droppable env/no-install/no-handroll sentence for runnable tasks).
-  3. **这道提示词能带来什么效果** (1–2 concrete sentences): contrast the downstream AI's actual output against the raw ask—what substantive insight or safeguard it adds, and what specific failure it prevents.
-  4. **轻确认执行** (when inside an executable IDE/Agent session and the user did **not** say "only give the prompt / do not modify files"): do **not** edit files unprompted; end with a low-friction confirmation so the user never has to type a fixed phrase or copy-paste:
-     - If the host exposes clickable choice UI (e.g., `ask_question` / option buttons), present 2–3 choices with recommended first: `直接按此指令执行（推荐）` / `仅保留 Prompt，暂不执行` / `补全或修改 [待填] 后执行`.
-     - Otherwise (plain-text hosts), end with 1 crisp numbered line: `确认：1) 直接按此执行（推荐）  2) 仅留 Prompt  3) 改 [待填] 后执行`.
-     - Omit confirmation entirely when the user explicitly asked for prompt-only output.
-- **`Act` (explicit override)**: Brief calibration + in-place verifiable micro-artifact + 1–2 follow-up risks (`decide now` vs `defer`).
-- **Dual Pre-Send Gate**:
-  1. **Mask-the-Jargon Gate**: Mentally mask every concept name; the remaining text must still deliver concrete distinctions, checks, or executable instructions.
-  2. **Behavioral-Diff Gate**: Ask *"If we delete the additions derived from this concept, would the downstream AI's actual behavior change?"* If not, cut bloat or stay in plain language.
-- **Question budget & zero-nag**: Ask **at most 1** plain-language binary question at the end only when an unknown fact flips the primary plan (if verifiable by the downstream agent, bake it into the prompt as a conditional check-then-branch). **Do NOT** append unsolicited prompts offering to save entries to a playbook.
+- **`Lens`**: Compact card (`<= 6–8` lines for pure naming): concept + confidence, 1-sentence mechanism, silent assumption + 2 checks or pivot test. Stop cleanly—no unsolicited prompt or rewrite.
+- **`Compile`** (human-readable 4-part layout):
+  1. **语境与关键概念视角**：1-sentence domain/scale framing + bare-ask failure mode → `1–3` candidate lenses (primary, optional orthogonal secondary + Litmus Test, optional cross-domain analogy + **non-transfer boundary**), explaining why each matters.
+  2. **可复制精简 Prompt**：`1` prompt (converged) or `2` orthogonal standalone prompts (`方案 A` / `方案 B`, each `<= 500` Chinese chars / `<= 280` English words, `[待填]` slots).
+  3. **各自能带来什么效果**：1 concrete sentence per prompt contrasting actual output lift vs a bare ask.
+  4. **权限明确轻确认** (only in executable sessions when the user did **not** ask for prompt-only output; **never** edit files unprompted, and never treat choosing a lens as license to refactor or run side-effecting tests):
+     - **Single**: prefer clickable options (`ask_question`) or 1 line: `确认：1) 执行（推荐，标明只读或改动范围）  2) 仅留 Prompt  3) 改 [待填] 后执行`.
+     - **Dual**: only include `A→B` when **both** routes are strictly read-only (`1) 执行 A（推荐首步）  2) 执行 B  3) 按 A→B 顺序只读执行  4) 仅留 Prompt / 改 [待填]`); if either writes files or runs side-effecting commands, offer `A / B / 仅留 Prompt` only. Default read-only architecture audits to static inspection unless running tests is explicitly marked in `[待填]` / confirmed.
+- **`Act` (explicit override)**: Brief framing + minimal verifiable micro-artifact + 1–2 follow-up risks.
+- **Dual Pre-Send Gate**: (1) **Mask-the-Jargon Gate** — mask every concept name; concrete checks/actions must remain clear (and in dual mode, A vs B must still differ materially); (2) **Behavioral-Diff Gate** — additions must genuinely alter downstream AI behavior. Ask **at most 1** binary question only when an unresolvable fact flips the plan; **never** nag to save to a playbook.
 
 ## Calibration Anchors
 
-- **Pure naming (`Lens`)**: *"阈值附近告警疯狂开关，高线报、低线消，叫什么？"* -> Zero disk reads; return compact card for `迟滞 / 回差 (Hysteresis)` (`Established`), dual-threshold mechanism, silent assumption (single-metric threshold oscillation, not multi-metric alert storm), and pivot criterion; stop.
-- **High-entropy umbrella lowering (`Compile`)**: *"我知道左移，用左移改我 2 人团队 500 篇 PDF 解析脚本（跑 2 小时才发现字段全空）"* -> Flag `Shift Left` umbrella overkill (forbid CI/CD or heavy test frameworks); lower to a 3-sample golden PDF dry-run + non-empty `Fail-Fast` assertion; strip corporate DevSecOps jargon from the compiled prompt.
-- **Silent-assumption rejection**: *"副作用太重失访了，直接按右删失跑 KM 和 Cox"* -> Reject naïve `Right Censoring` default because side-effect-driven dropout violates independent non-informative censoring; pivot to informative censoring / competing-risks check before compiling modeling instructions.
-- **Coding Agent `Compile`**: *"Cursor 重构老删掉怪兼容判断"* -> Output standalone Coding Agent prompt anchoring `Read-Before-Write` + stop-ruled `Chesterton's Fence` + `Minimal Diff` + verification report.
-- **Vague broad ask (`Compile`)**: *"帮我把这个项目的代码和整体架构整理一遍"* -> Do **not** blindly dump a directory tree or refactor files; anchor e.g. `C4 分层 / 依赖图 (Dependency Graph)` + `Read-Before-Write`, explain why a bare ask drifts into file-listing filler or reckless edits, emit a `<= 500`-char read-only architecture-mapping prompt (with `[待填: 只读梳理 vs 计划重构]` fork), state the concrete output lift vs a bare ask, and offer 1-click/numbered confirmation.
+- **Pure naming (`Lens`)**: *"阈值附近告警疯狂开关，叫什么？"* -> Zero disk reads; `迟滞 / 回差 (Hysteresis)` (`Established`), dual-threshold mechanism, single-metric oscillation assumption, stop.
+- **Single-route downgrade (`Compile`)**: *"左移改 2 人团队 500 篇 PDF 离线脚本"* -> Converge to **1** prompt (`<= 500` chars), strip `Shift Left`, forbid CI/CD, 3-sample golden dry-run + `Fail-Fast` + env/no-install bound.
+- **Premise rejection (`Compile`)**: *"副作用失访直接按右删失跑 KM/Cox"* -> Reject `Right Censoring` as default (never put it in Option B); converge to **1** prompt pivoting to `Informative Censoring`, keeping env/no-install/no-handroll bound.
+- **Dual-route coding (`Compile`)**: *"帮我整理这个项目代码和整体架构"* (repo with legacy compat + async race) -> Frame context; offer `依赖图` vs `隐含状态机` (optional adjacent analogy w/ non-transfer bound outside prompt); emit **2** orthogonal standalone read-only prompts (`<= 500` chars each, each carrying env bound) + permission-clear confirmation.
+- **Dual-route non-coding (`Compile`)**: *"AI 科研产品新用户次周留存一直上不去，帮我理排查思路"* -> Frame growth/product context (zero code-env boilerplate); offer 2 orthogonal lenses (e.g., `Activation / Aha Moment` 激活漏斗 vs `Cohort Analysis` 队列留存拆解, optional analogy like clinical survival/attrition curve w/ non-transfer note) -> **2** concise orthogonal analysis prompts (`<= 500` chars each) + clear confirmation.

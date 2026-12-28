@@ -23,6 +23,8 @@ def test_skill_protocol_and_frontmatter() -> None:
     assert len(fm.group(0)) < 480, f"Frontmatter too long: {len(fm.group(0))} >= 480"
 
     plugin_ver = json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+    claude_plugin_ver = json.loads((REPO_ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+    assert claude_plugin_ver == plugin_ver, f".claude-plugin/plugin.json version drift: {claude_plugin_ver} != {plugin_ver}"
     ver_m = re.search(r'^\s*version:\s*["\']?([^"\'\r\n]+)["\']?\s*$', fm.group(1), re.M)
     assert ver_m and ver_m.group(1).strip() == plugin_ver, f"Frontmatter version drift vs plugin.json ({plugin_ver})"
 
@@ -87,6 +89,9 @@ def test_eval_suite_and_dist_package() -> None:
             assert required_name in names, f"dist package missing {required_name}: {names}"
         for n in names:
             assert not n.startswith("/") and ".." not in n, f"Unsafe zip member path: {n}"
+        packed_skill = zf.read("bear-concept/SKILL.md")
+        src_skill = (REPO_ROOT / "skills/bear-concept/SKILL.md").read_bytes()
+        assert packed_skill == src_skill, "dist/bear-concept.skill SKILL.md out of sync with source!"
 
 
 def test_isolated_installer_lifecycle() -> None:
