@@ -67,11 +67,11 @@ Enforce **3 Hard Gates**:
 - **`Lens`**: Compact card (`<= 6–8` lines for pure naming): concept + confidence, 1-sentence mechanism, silent assumption + 2 checks or pivot test. Stop cleanly—no unsolicited prompt or rewrite.
 - **`Compile`** (human-readable 4-part layout):
   1. **语境与关键概念视角**：1-sentence domain/scale framing + bare-ask failure mode → `1–3` candidate lenses (primary, optional orthogonal secondary + Litmus Test, optional cross-domain analogy + **non-transfer boundary**), explaining why each matters.
-  2. **可复制精简 Prompt**：`1` prompt (converged) or `2` orthogonal standalone prompts (`方案 A` / `方案 B`, each `<= 500` Chinese chars / `<= 280` English words, `[待填]` slots).
+  2. **可复制精简 Prompt**：`1` prompt (converged) or `2` orthogonal standalone prompts (`方案 A` / `方案 B`, each in a fenced ```` ```text ```` code block—never bare blockquotes—`<= 500` Chinese chars / `<= 280` English words, `[待填]` slots).
   3. **各自能带来什么效果**：1 concrete sentence per prompt contrasting actual output lift vs a bare ask.
   4. **权限明确轻确认** (only in executable sessions when the user did **not** ask for prompt-only output; **never** edit files unprompted, and never treat choosing a lens as license to refactor or run side-effecting tests):
      - **Single**: prefer clickable options (`ask_question`) or 1 line: `确认：1) 执行（推荐，标明只读或改动范围）  2) 仅留 Prompt  3) 改 [待填] 后执行`.
-     - **Dual**: only include `A→B` when **both** routes are strictly read-only (`1) 执行 A（推荐首步）  2) 执行 B  3) 按 A→B 顺序只读执行  4) 仅留 Prompt / 改 [待填]`); if either writes files or runs side-effecting commands, offer `A / B / 仅留 Prompt` only. Default read-only architecture audits to static inspection unless running tests is explicitly marked in `[待填]` / confirmed.
+     - **Dual**: only include `A→B` when **both** routes are strictly read-only (`1) 执行 A（推荐首步）  2) 执行 B  3) 按 A→B 顺序只读执行  4) 仅留 Prompt / 改 [待填]`); if either writes files or runs side-effecting commands, offer `A / B / 仅留 Prompt` only. Read-only audits may run existing non-mutating tests/repro scripts by default (forbid mutating repo files or running stateful/external-side-effect commands without explicit confirmation).
 - **`Act` (explicit override)**: Brief framing + minimal verifiable micro-artifact + 1–2 follow-up risks.
 - **Dual Pre-Send Gate**: (1) **Mask-the-Jargon Gate** — mask every concept name; concrete checks/actions must remain clear (and in dual mode, A vs B must still differ materially); (2) **Behavioral-Diff Gate** — additions must genuinely alter downstream AI behavior. Ask **at most 1** binary question only when an unresolvable fact flips the plan; **never** nag to save to a playbook.
 
