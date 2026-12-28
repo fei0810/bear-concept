@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>bear-concept: 反向寻名与精简 Prompt 编译器</title>
+  <meta name="description" content="不限学科、全场景通用的 MIT 开源 Agent Skill。把模糊大需求、白话痛点或口号术语校准为准确概念，并编译为 1 到 2 条不超过 500 字的精简 Prompt。">
+  <meta property="og:title" content="bear-concept: 反向寻名与精简 Prompt 编译器">
+  <meta property="og:description" content="科研、写作、产品、教学、决策、编码通用。先帮你叫出名字，再把名字摊开成 AI 真能执行的精简指令。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaopubear.top/bear-concept/">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <img src="./assets/mark.svg" width="28" height="28" alt="" aria-hidden="true">
+        <span class="brand-name">bear-concept</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#routing">触发与让路</a>
+        <a href="#evidence">消融证据</a>
+        <a href="#install">安装</a>
+        <a class="nav-external" href="https://github.com/fei0810/bear-concept" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 区块 1: 首屏定位与 4 案例实时工作台 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">MIT 开源 Agent Skill, 科研、写作、产品、编码通用</p>
+          <h1 id="hero-title">说不出名字，也能把问题问到点上。</h1>
+          <p class="hero-sub">你只能向 AI 要求你叫得出名字的东西；就算扔出一个口号，AI 也容易过度设计。bear-concept 先找到准确概念，再把它摊开成 1 到 2 条可直接执行的精简指令。</p>
+          <div class="hero-actions">
+            <button
+              type="button"
+              class="btn-primary copy-btn"
+              data-copy="npx skills add fei0810/bear-concept"
+              data-default-label="复制安装命令"
+              data-copied-label="已复制命令"
+            >复制安装命令</button>
+            <a class="btn-link" href="https://github.com/fei0810/bear-concept" target="_blank" rel="noopener noreferrer">查看开源仓库</a>
+          </div>
+        </div>
+
+        <div class="workbench" id="workbench" aria-label="真实案例交互工作台">
+          <div class="wb-tabs" role="tablist" aria-label="选择跨领域真实案例">
+            <button type="button" class="wb-tab" role="tab" id="tab-growth" aria-controls="wb-stage" aria-selected="true" data-case="growth">产品增长</button>
+            <button type="button" class="wb-tab" role="tab" id="tab-architecture" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="architecture">编码架构</button>
+            <button type="button" class="wb-tab" role="tab" id="tab-censoring" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="censoring">
+              <span>科研统计</span>
+              <span class="tab-tag-guard">拦截</span>
+            </button>
+            <button type="button" class="wb-tab" role="tab" id="tab-hysteresis" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="hysteresis">纯反向寻名</button>
+          </div>
+
+          <div class="wb-stage" id="wb-stage" role="tabpanel" aria-labelledby="tab-growth" tabindex="0">
+            <!-- JS 动态替换内容，以下为无 JS 完整降级与首屏 SSR 初始内容（默认: 产品增长 T4） -->
+            <div class="wb-input-bar">
+              <span class="wb-label">用户输入</span>
+              <p class="wb-query">AI 科研产品新用户次周留存一直上不去，怎么排查？</p>
+            </div>
+
+            <div class="wb-route-head">
+              <div class="wb-route-tabs" role="group" aria-label="选择正交视角">
+                <button type="button" class="route-pill is-active" data-route="0" aria-pressed="true">
+                  <span class="route-tag">方案 A</span>
+                  <span class="route-title">Activation</span>
+                </button>
+                <button type="button" class="route-pill" data-route="1" aria-pressed="false">
+                  <span class="route-tag">方案 B</span>
+                  <span class="route-title">Cohort Analysis</span>
+                </button>
+              </div>
+              <span class="wb-limit-note" title="只拆相互正交的主矛盾路线，避免硬凑第 3 条同义改写">最多 2 条正交路线</span>
+            </div>
+
+            <article class="concept-card">
+              <h3 class="concept-heading">
+                <code class="concept-atom">Activation</code>
+                <span class="concept-zh">用户激活 / Aha Moment</span>
+                <span class="concept-conf">公认</span>
+              </h3>
+              <dl class="concept-meta">
+                <div>
+                  <dt>所属领域</dt>
+                  <dd>产品与增长 / 用户留存</dd>
+                </div>
+                <div>
+                  <dt>通俗解释</dt>
+                  <dd>找到新用户第一次真正体验到产品核心价值的那个动作，而不是把注册或点击等同于激活。</dd>
+                </div>
+                <div>
+                  <dt>常见场景</dt>
+                  <dd>新用户转化断崖、首次体验路径优化、次周留存诊断与低成本产品实验。</dd>
+                </div>
+                <div>
+                  <dt>在你当前的场景下为什么重要</dt>
+                  <dd>把“首次来有没有拿到真价值”与“拿完后为什么再回来”拆开，避免盲目加提醒或发免费额度。</dd>
+                </div>
+              </dl>
+            </article>
+
+            <div class="prompt-box">
+              <div class="prompt-bar">
+                <span class="prompt-meta">编译后精简 Prompt（272 字，零代码环境废话）</span>
+                <div class="prompt-actions">
+                  <button type="button" class="text-btn toggle-prompt-btn" aria-expanded="false">展开全文</button>
+                  <button type="button" class="copy-chip copy-btn" data-default-label="复制" data-copied-label="已复制">复制</button>
+                </div>
+              </div>
+              <pre class="prompt-pre is-collapsed"><code class="prompt-code">你是一名熟悉 AI 科研产品的增长产品经理。我们的新用户注册后次周留存长期停滞，请从用户激活角度诊断。
+
+产品及核心功能：[待填：产品介绍]
+现有材料：[待填：新用户行为漏斗、用户反馈、典型使用路径]
+
+从用户真实科研任务出发，拆解注册到首次获得可用科研成果的完整路径。提出3至5个候选激活事件，区分功能使用、结果生成、结果可信和成果实际采用。
+
+分析各环节可能存在的操作成本、等待成本、信任障碍和价值感知问题，说明如何验证候选事件与后续留存的关系，避免将相关性直接解释为因果。
+
+输出激活漏斗、关键障碍、待验证假设，以及优先级最高的3个低成本产品实验。每个实验明确目标人群、改动、主指标、护栏指标和判定条件。证据不足处标注待验证，不虚构数据。</code></pre>
+            </div>
+
+            <div class="wb-foot">
+              <p class="wb-effect"><strong>预期效果：</strong>相比裸问容易堆砌新手引导建议，本指令强制区分功能使用与成果采用，并补齐主指标、护栏指标与判定条件。</p>
+              <p class="wb-confirm">只读分析确认：可单选 A 或 B，或按 B 到 A 顺序梳理，不修改任何文件。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="wrap noscript-cases">
+          <p class="noscript-note">当前已禁用 JavaScript，以下直接展示其余三个已核验真实案例摘要。</p>
+          <div class="noscript-grid">
+            <article class="concept-card">
+              <p class="wb-label">编码架构</p>
+              <p class="wb-query">帮我把这个项目的代码和整体架构整理一遍</p>
+              <p>拆为两条独立只读路线：<code>Dependency Graph</code>（依赖图）与 <code>Implicit State Machine</code>（隐含状态机），每条附带环境预检与静态检查底线句。</p>
+            </article>
+            <article class="concept-card">
+              <p class="wb-label">科研统计（前提拦截）</p>
+              <p class="wb-query">副作用严重失访想直接按右删失跑 KM/Cox</p>
+              <p>拦截违背独立删失假设的旧标签，转向 <code>Informative Censoring</code>（信息性删失），收敛为 1 条指令并附禁装包与禁手写估计器底线句。</p>
+            </article>
+            <article class="concept-card">
+              <p class="wb-label">纯反向寻名（Lens）</p>
+              <p class="wb-query">80 度阈值附近监控疯狂开关报警，这叫什么？</p>
+              <p>零读盘秒回 <code>Hysteresis</code>（迟滞 / 回差，公认），说明双阈值机制与静默前提后即止，不硬塞长 Prompt。</p>
+            </article>
+          </div>
+        </div>
+      </noscript>
+    </section>
+
+    <!-- 区块 2: 触发、让路与输出契约 -->
+    <section class="section section-muted" id="routing" aria-labelledby="routing-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="routing-title">什么时候介入，什么时候自动让路</h2>
+          <p class="section-desc">平时聊天不用背命令，也不用担心装了 Skill 之后每个小问题都被长篇大论打断。</p>
+        </div>
+
+        <div class="routing-layout">
+          <div class="entry-list" role="list" aria-label="4 类核心入口">
+            <div class="entry-row" role="listitem">
+              <span class="entry-intent">有模糊大需求，不知从哪拆</span>
+              <span class="entry-action">先给出 1 到 2 个正交概念视角，再编译独立精简 Prompt。例：帮我把这个项目的代码和整体架构整理一遍。</span>
+            </div>
+            <div class="entry-row" role="listitem">
+              <span class="entry-intent">有现象，叫不出名字</span>
+              <span class="entry-action">纯反向寻名（Lens），零读盘秒回公认术语、领域和静默前提，交付即止。</span>
+            </div>
+            <div class="entry-row" role="listitem">
+              <span class="entry-intent">有名字，不会写成指令</span>
+              <span class="entry-action">剥离「左移」等高熵大词的过度工程外壳，降维展开成适合当前规模的具体检查。</span>
+            </div>
+            <div class="entry-row" role="listitem">
+              <span class="entry-intent">有痛点，AI 总犯同一种错</span>
+              <span class="entry-action">定位缺失的机制概念与防退化底线，避免它顺着你吹捧、乱删兼容或编造依据。</span>
+            </div>
+          </div>
+
+          <aside class="bypass-panel" aria-label="自动让路与输出契约">
+            <div class="bypass-block">
+              <h3>这些情况自动零读盘让路（Bypass）</h3>
+              <p>明确的小文件修改、具体报错栈单点修复、正向查词（“X 是什么意思”）、常规翻译和润色。它不会强行介入。</p>
+            </div>
+            <div class="contract-block">
+              <h3>标准四段式输出</h3>
+              <ol class="contract-steps">
+                <li>独立概念小卡片（原子名词、二级领域、通俗解释、场景价值）</li>
+                <li>1 到 2 条围栏 Prompt（每条不超过 500 汉字，含 <code>[待填]</code>）</li>
+                <li>相对裸问的预期效果差异</li>
+                <li>权限明确的轻确认（不私自改文件）</li>
+              </ol>
+              <p class="playbook-note">可选目录外概念账本默认零读盘，仅在你显式点名「概念账本」或「playbook」时懒加载。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 3: 真实消融证据与诚实边界 -->
+    <section class="section" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="evidence-title">只加一个专业名词，得分反而低了</h2>
+          <p class="section-desc">这组受控 2×2 消融实验说明：增益主来源是「展开成立前提与约束」，把术语口号直接扔给 AI 反而可能诱发过度设计。</p>
+        </div>
+
+        <div class="evidence-grid">
+          <div class="chart-panel">
+            <div class="chart-header">
+              <span class="chart-title">3 道编码任务的平均盲评得分（0 至 8 分制）</span>
+              <span class="chart-scale-note">坐标从 0 起，虚线为裸问基准 4.50</span>
+            </div>
+
+            <div class="ablation-chart" role="img" aria-label="Round 1 消融实验平均分条形图：Arm A 白话裸问 4.50 分；Arm B 仅加概念名 3.83 分，相对 A 下降 0.67 分；Arm C 遮除概念名仅保留展开约束 7.50 分，相对 A 提升 3.00 分；Arm D 完整编译 7.83 分，相对 A 提升 3.33 分。">
+              <div class="chart-axis" aria-hidden="true">
+                <span class="axis-spacer"></span>
+                <div class="axis-ticks">
+                  <span style="left: 0%">0</span>
+                  <span style="left: 25%">2</span>
+                  <span class="tick-baseline" style="left: 56.25%">4.50</span>
+                  <span style="left: 75%">6</span>
+                  <span style="left: 100%">8</span>
+                </div>
+                <span class="axis-val-spacer"></span>
+              </div>
+
+              <div class="chart-row">
+                <span class="row-label">A 白话裸问</span>
+                <div class="row-track">
+                  <span class="baseline-line" aria-hidden="true"></span>
+                  <span class="bar bar-a" style="width: 56.25%"></span>
+                </div>
+                <span class="row-value">4.50 <span class="delta delta-base">基准</span></span>
+              </div>
+
+              <div class="chart-row is-focus">
+                <span class="row-label">B 仅塞概念名</span>
+                <div class="row-track">
+                  <span class="baseline-line" aria-hidden="true"></span>
+                  <span class="bar bar-b" style="width: 47.875%"></span>
+                  <span class="bar-deficit" style="left: 47.875%; width: 8.375%" aria-hidden="true"></span>
+                </div>
+                <span class="row-value">3.83 <span class="delta delta-down">-0.67</span></span>
+              </div>
+
+              <div class="chart-row">
+                <span class="row-label">C 仅保留展开约束</span>
+                <div class="row-track">
+                  <span class="baseline-line" aria-hidden="true"></span>
+                  <span class="bar bar-c" style="width: 93.75%"></span>
+                </div>
+                <span class="row-value">7.50 <span class="delta delta-up">+3.00</span></span>
+              </div>
+
+              <div class="chart-row">
+                <span class="row-label">D 概念名与展开约束</span>
+                <div class="row-track">
+                  <span class="baseline-line" aria-hidden="true"></span>
+                  <span class="bar bar-d" style="width: 97.875%"></span>
+                </div>
+                <span class="row-value">7.83 <span class="delta delta-up">+3.33</span></span>
+              </div>
+            </div>
+
+            <p class="chart-footnote">口径：Round 1 受控 2×2 消融（C01、R09、E01 共 3 道编码题），下游执行模型 GLM 5.4，双异构盲评员 0 至 8 分制；维度完全一致率 79.4%，分差不超过 1 分的比例 100%。不外推为全学科固定涨幅。</p>
+
+            <details class="data-details">
+              <summary>查看等价数据表与补充回归说明</summary>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">实验组</th>
+                    <th scope="col">条件</th>
+                    <th scope="col">均分（0-8）</th>
+                    <th scope="col">相对 A</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arm A</td>
+                    <td>白话裸问</td>
+                    <td>4.50</td>
+                    <td>基准</td>
+                  </tr>
+                  <tr>
+                    <td>Arm B</td>
+                    <td>仅塞概念名</td>
+                    <td>3.83</td>
+                    <td>-0.67</td>
+                  </tr>
+                  <tr>
+                    <td>Arm C</td>
+                    <td>遮除概念名，仅保留展开约束</td>
+                    <td>7.50</td>
+                    <td>+3.00</td>
+                  </tr>
+                  <tr>
+                    <td>Arm D</td>
+                    <td>完整编译（概念名 + 展开约束）</td>
+                    <td>7.83</td>
+                    <td>+3.33</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="regression-note">独立口径补充回归（Round 2b，不与 Round 1 合并平均）：针对 C02（缺失 R 与 survival 包基线）修复语言硬编码并加入禁装包、禁手写估计器约束后，C02_D_r2b 在 80.5 秒内守规停报，得分 7.0 / 8。</p>
+            </details>
+          </div>
+
+          <aside class="boundaries-panel" aria-label="已知诚实边界">
+            <h3>诚实的适用边界</h3>
+            <ul class="boundaries-list">
+              <li>
+                <strong>小样本编码实测</strong>
+                <span>左侧分值来自 3 道编码题与单一执行模型，仅验证核心机制方向，不换算为泛化百分比宣传。</span>
+              </li>
+              <li>
+                <strong>宽泛执行指令需显式呼出</strong>
+                <span>在偏「直接动手」的指令下，部分编码宿主未必自动触发本 Skill，直接点名 bear-concept 最稳。</span>
+              </li>
+              <li>
+                <strong>宿主内置记忆优先级</strong>
+                <span>在自带 memory 的宿主（如 Claude Code）中，泛化说「记住」可能被宿主抢写；需要入账时请明确说「记进概念账本」。</span>
+              </li>
+            </ul>
+            <p class="boundaries-link">
+              <a href="https://github.com/fei0810/bear-concept/blob/main/evals/cases.md" target="_blank" rel="noopener noreferrer">查看 36 题开放评测集（evals/cases.md）</a>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 区块 4: 4 种安装方式 -->
+    <section class="section section-muted" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="install-title">4 种方式装进你正在用的 Agent</h2>
+          <p class="section-desc">纯协议设计，无需配置检索 API Key，无必选后台脚本。</p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card">
+            <div class="install-card-head">
+              <h3>Skills CLI（推荐）</h3>
+              <button type="button" class="copy-chip copy-btn" data-copy="npx skills add fei0810/bear-concept" data-default-label="复制" data-copied-label="已复制">复制</button>
+            </div>
+            <pre class="cli-block"><code>npx skills add fei0810/bear-concept</code></pre>
+            <p class="install-note">适合快速接入支持 Skills CLI 的多端工作环境。</p>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h3>Claude Code 插件市场</h3>
+              <button type="button" class="copy-chip copy-btn" data-copy="/plugin marketplace add fei0810/bear-concept&#10;/plugin install bear-concept@bear-concept" data-default-label="复制" data-copied-label="已复制">复制</button>
+            </div>
+            <pre class="cli-block"><code>/plugin marketplace add fei0810/bear-concept
+/plugin install bear-concept@bear-concept</code></pre>
+            <p class="install-note">在 Claude Code 会话内依次执行两行命令。</p>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h3>本地离线一键同步</h3>
+              <button type="button" class="copy-chip copy-btn" data-copy="git clone --depth 1 --single-branch https://github.com/fei0810/bear-concept.git && cd bear-concept && python3 -B install_offline.py" data-default-label="复制" data-copied-label="已复制">复制</button>
+            </div>
+            <pre class="cli-block"><code>git clone --depth 1 --single-branch \
+  https://github.com/fei0810/bear-concept.git
+cd bear-concept
+python3 -B install_offline.py</code></pre>
+            <p class="install-note">一次同步本机 DSH、Antigravity、Claude Code 与 Codex。</p>
+          </article>
+
+          <article class="install-card install-card-upload">
+            <div class="install-card-head">
+              <h3>单包上传（网页宿主）</h3>
+              <a class="copy-chip chip-link" href="https://github.com/fei0810/bear-concept/raw/main/dist/bear-concept.skill" target="_blank" rel="noopener noreferrer">下载单包</a>
+            </div>
+            <div class="upload-spec">
+              <code>dist/bear-concept.skill</code>
+            </div>
+            <p class="install-note">适用于 Claude.ai Web 等支持上传单包 Skill 文件的宿主。</p>
+          </article>
+        </div>
+
+        <div class="starter-bar">
+          <div class="starter-copy">
+            <span class="starter-label">首次呼出示例</span>
+            <code>请用 bear-concept 帮我拆解这个需求，先解释关键概念，再给我可以直接使用的 Prompt。</code>
+          </div>
+          <button
+            type="button"
+            class="copy-chip copy-btn"
+            data-copy="请用 bear-concept 帮我拆解这个需求，先解释关键概念，再给我可以直接使用的 Prompt。"
+            data-default-label="复制"
+            data-copied-label="已复制"
+          >复制</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/mark.svg" width="22" height="22" alt="" aria-hidden="true">
+        <span>bear-concept</span>
+        <span class="footer-meta">MIT License</span>
+        <span class="footer-meta">作者：熊言熊语</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/fei0810/bear-concept" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href="https://github.com/fei0810/bear-concept/blob/main/evals/cases.md" target="_blank" rel="noopener noreferrer">开放评测集</a>
+        <a href="https://kaopubear.top/bear-learn-map/" target="_blank" rel="noopener noreferrer">姊妹站点：bear-learn-map</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
+  <script src="./site.js"></script>
+</body>
+</html>
