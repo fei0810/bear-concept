@@ -14,7 +14,38 @@
   <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="brand/tokens.css"><link rel="stylesheet" href="brand/brand.css"><link rel="stylesheet" href="brand/concept.css">
  <noscript><style>body.kb button:not(#toggle-word-inline),.kb [role=tablist],.kb .kb-js{display:none!important}.kb #toggle-word-inline{pointer-events:none;display:inline;padding:0;border:0}.kb .prompt-pre.is-collapsed{max-height:none}.kb .kb-fallback{display:block}</style></noscript>
- <script defer src="brand/reader.js"></script></head>
+ <script defer src="brand/reader.js"></script><style id="opening-layout">
+.opening{color:var(--kb-ink,var(--ink));min-width:0}
+.opening>*{min-width:0}
+.opening .emblem{display:block;height:auto;max-width:100%;width:108px;object-fit:contain;margin:0}
+body .opening h1{font:600 clamp(31px,3vw,44px)/1.35 "Lantinghei SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.025em;color:inherit;text-wrap:balance;margin:0;padding:0}
+.opening h1 em{font-style:normal;color:var(--kb-link,var(--blue))}
+body .opening :is(.kb-lead,.lead){color:var(--kb-muted,var(--muted));font:400 17px/1.8 "PingFang SC",system-ui,sans-serif;max-width:40em;letter-spacing:0;margin:12px 0 0;text-wrap:pretty}
+body .opening :is(.links,.kb-actions){display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:10px 0 0}
+body .opening :is(.links,.kb-actions)>*{font-size:15px;min-height:44px}
+body .opening :is(.links .primary,.kb-actions .kb-go){background:none;color:var(--kb-link,var(--blue));border-radius:0;font-weight:550;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#7398c7;padding:0}
+.opening :is(.primary,.kb-go):hover{text-decoration-thickness:2px}
+@media(max-width:720px){body .opening h1{font-size:clamp(25px,7.1vw,32px);line-height:1.42}body .opening :is(.kb-lead,.lead){font-size:16px;line-height:1.75;margin-top:9px}body .opening :is(.links,.kb-actions){margin-top:5px;gap:0 16px}body .opening :is(.links,.kb-actions)>*{font-size:14px}}
+
+body.kb .opening{width:var(--kb-width);margin-inline:auto}
+body.kb .opening .kb-id{font-size:14px;line-height:1.6;margin:0 0 9px;gap:6px 12px}
+body.kb .opening .kb-id small{font-size:14px}
+body.kb .opening :is(.kb-id,.kb-actions,.kb-lead,.emblem){grid-area:auto}
+body.kb .kb-nav .kb-git{min-height:44px}
+body.kb .kb-nav .kb-git::after{display:none}
+body.kb .kb-nav nav a{min-height:44px}
+@media(max-width:720px){body.kb .kb-nav{padding-block:0;row-gap:0}body.kb .kb-nav nav{padding:0;min-height:44px}body.kb .kb-nav .kb-sign{min-height:49px}body.kb .kb-kicker{gap:3px 10px;font-size:14px;line-height:1.65}}
+
+body.kb.concept .opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 112px;align-items:center;gap:32px;padding:42px 0 25px}.kb.concept .prompting{padding-left:24px;border-left:3px solid var(--kb-orange)}.kb.concept .opening .kb-lead,.kb.concept .opening .kb-actions{margin-top:0}
+.kb.concept .opening+.kb-unit{padding-top:15px}.kb.concept .opening+.kb-unit .kb-kicker{margin-bottom:7px}.kb.concept #workbench .wb-tab{min-height:44px}
+@media(min-width:940px){.kb.concept #workbench{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px 30px;margin-top:15px}
+.kb.concept #workbench .wb-tabs{display:flex;flex-direction:column;gap:0;align-items:stretch;border:0}
+.kb.concept #workbench .wb-tab{display:flex;align-items:center;justify-content:flex-start;padding:16px 12px;border-bottom:1px solid var(--kb-rule)}
+.kb.concept #workbench .wb-tab[aria-selected=true]{background:var(--kb-wash);box-shadow:inset 3px 0 var(--kb-orange)}
+.kb.concept #workbench .wb-stage{padding-top:9px;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.kb.concept #workbench .wb-stage>*{min-width:0}.kb.concept .wb-foot{grid-column:1/-1}}
+@media(max-width:939px){body.kb.concept .opening{grid-template-columns:1fr 82px;gap:15px 10px;padding:25px 0 10px}.kb.concept .opening .emblem{grid-area:1/2;width:81px}.kb.concept .opening .prompting{grid-column:1/-1;padding-left:14px}.kb.concept .opening .kb-id{margin-bottom:4px}.kb.concept #workbench .wb-stage{grid-template-columns:minmax(0,1fr)}}
+.kb.concept #workbench .toggle-prompt-btn{min-height:44px}</style>
+</head>
 <body class="kb concept">
   <a class="skip-link" href="#main">跳到正文</a>
 
@@ -22,10 +53,7 @@
 
   <main id="main">
     <!-- 区块 1: 首屏定位与 4 案例实时工作台 -->
-    <section class="kb-mast"><p class="kb-id">反向寻名<small>Agent Skill</small></p>
- <h1 id="hero-title">新用户下周没回来，<br>先查<em>哪一步</em>？</h1><p class="kb-lead">一句“留存上不去”，可以追问用户第一次做成了什么，也可以比较不同批次的用户。换个角度，看看交给 AI 的问题怎么变。</p>
- <div class="kb-actions"><a href="#workbench" class="kb-go">比较两种问法<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M4 11l6 6 6-6"/></svg></a><a class="kb-second" href="#install">安装技能</a></div>
- <img src="brand/computer.webp" width="361" height="254" class="kb-mascot" alt=""></section><section class="kb-unit kb-rule"><div><p class="kb-kicker"><b>换一个角度</b>四个预设案例，可以展开并复制对应的指令。</p><div class="workbench" id="workbench" aria-label="四个公开案例">
+    <section class="opening"><div><p class="kb-id">反向寻名<small>Agent Skill</small></p><h1 id="hero-title">同一句话，可以怎么问？</h1></div><div class="prompting"><p class="kb-lead">“新用户下周没回来。”你想追问他们第一次做成了什么，还是比较不同批次的用户？选个角度，看看该查哪个概念。</p><div class="kb-actions"><a href="#workbench" class="kb-go">比较两种问法</a><a class="kb-second" href="#install">安装技能</a></div></div><img src="brand/computer.webp" width="361" height="254" class="kb-mascot emblem" alt=""></section><section class="kb-unit kb-rule"><div><p class="kb-kicker"><b>换一个角度</b>四个预设案例，可以展开并复制对应的指令。</p><div class="workbench" id="workbench" aria-label="四个公开案例">
           <div class="wb-tabs" role="tablist" aria-label="选择跨领域真实案例">
             <button type="button" class="wb-tab" role="tab" id="tab-growth" aria-controls="wb-stage" aria-selected="true" data-case="growth">产品增长</button>
             <button type="button" class="wb-tab" role="tab" id="tab-architecture" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="architecture">编码架构</button>
