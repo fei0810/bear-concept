@@ -7,7 +7,7 @@
       tabId: "tab-growth",
       mode: "dual",
       query: "AI 科研产品新用户次周留存一直上不去，怎么排查？",
-      limitNote: "最多 2 条正交路线",
+      limitNote: "两种问法",
       confirm: "只读分析确认：可单选 A 或 B，或按 B 到 A 顺序梳理，不修改任何文件。",
       routes: [
         {
@@ -19,7 +19,7 @@
           plain: "找到新用户第一次真正体验到产品核心价值的那个动作，而不是把注册或点击等同于激活。",
           scenes: "新用户转化断崖、首次体验路径优化、次周留存诊断与低成本产品实验。",
           why: "把“首次来有没有拿到真价值”与“拿完后为什么再回来”拆开，避免盲目加提醒或发免费额度。",
-          promptMeta: "编译后精简 Prompt（272 字，零代码环境废话）",
+          promptMeta: "可复制的指令（272 字）",
           prompt: [
             "你是一名熟悉 AI 科研产品的增长产品经理。我们的新用户注册后次周留存长期停滞，请从用户激活角度诊断。",
             "",
@@ -32,7 +32,7 @@
             "",
             "输出激活漏斗、关键障碍、待验证假设，以及优先级最高的3个低成本产品实验。每个实验明确目标人群、改动、主指标、护栏指标和判定条件。证据不足处标注待验证，不虚构数据。"
           ].join("\n"),
-          effect: "相比裸问容易堆砌新手引导建议，本指令强制区分功能使用与成果采用，并补齐主指标、护栏指标与判定条件。"
+          effect: "相比直接问容易堆砌新手引导建议，本指令强制区分功能使用与成果采用，并补齐主指标、护栏指标与判定条件。"
         },
         {
           label: "方案 B",
@@ -43,7 +43,7 @@
           plain: "把用户按注册批次、来源或任务类型拆成小组分别看留存，避免整体平均值掩盖结构变化。",
           scenes: "留存率停滞诊断、获客渠道质量对比、区分用户构成变化与产品本身变化。",
           why: "即使各组留存都在改善，低频需求用户占比上升也会拉平总留存；需先确认科研任务是否按周复发。",
-          promptMeta: "编译后精简 Prompt（262 字，零代码环境废话）",
+          promptMeta: "可复制的指令（262 字）",
           prompt: [
             "你是一名熟悉 AI 科研产品的用户增长分析师。我们的新用户注册后次周留存长期停滞，请从同期群分析角度制定诊断方案。",
             "",
@@ -66,7 +66,7 @@
       tabId: "tab-architecture",
       mode: "dual",
       query: "帮我把这个项目的代码和整体架构整理一遍。",
-      limitNote: "最多 2 条正交路线",
+      limitNote: "两种问法",
       confirm: "只读分析确认：可单选 A 或 B，或按 A 到 B 顺序只读执行，不修改源码及数据。",
       routes: [
         {
@@ -77,8 +77,8 @@
           domain: "计算机 / 软件架构",
           plain: "画出模块之间谁调用谁、谁依赖谁的关系网，判断改动一处会影响哪些下游。",
           scenes: "接手陌生代码库、整理目录边界、排查历史兼容逻辑是否还有真实调用方。",
-          why: "裸问容易只抄目录树或把看似过时的兼容代码直接当废代码删除；依赖图先锁定可安全清理与必须保留的边界。",
-          promptMeta: "编译后精简 Prompt（253 字，含环境预检底线）",
+          why: "直接问容易只抄目录树或把看似过时的兼容代码直接当废代码删除；依赖图先锁定可安全清理与必须保留的边界。",
+          promptMeta: "可复制的指令（253 字，含环境预检底线）",
           prompt: [
             "作为资深软件架构师，只读分析当前项目。先阅读 README、router、runner、调用方及测试，梳理目录结构、模块职责、入口、依赖关系、数据流和对外接口，明确实际存在与尚未实现的连接。",
             "",
@@ -99,7 +99,7 @@
           plain: "把散落在多个布尔标记里的业务状态变化整理成一张明确的状态转换表，看清哪些组合本来不该出现。",
           scenes: "异步任务生命周期、取消与重试竞态、回调乱序覆盖与状态卡死排查。",
           why: "发出取消请求不代表旧任务已经停止；只理目录结构找不到布尔变量之间的并发覆盖漏洞。",
-          promptMeta: "编译后精简 Prompt（259 字，含环境预检底线）",
+          promptMeta: "可复制的指令（259 字，含环境预检底线）",
           prompt: [
             "作为异步系统架构师，只读分析 runner/agent_runner.py、repro_race.py 及相关说明，重建任务从启动、运行、取消、重试到成功或失败的完整生命周期。",
             "",
@@ -131,7 +131,7 @@
           plain: "退出随访并不是随机发生，而是和患者本身病情或不良反应相关，继续按常规算法会把疗效估计偏掉。",
           scenes: "临床毒性失访评估、观测性队列偏倚检查、敏感性分析与逆删失概率加权可行性判断。",
           why: "实验组与对照组失访率若严重失衡（示例中为 41.7% 对比 3.3%），直接报 KM 获益可能掩盖高风险患者提前退出的偏倚。",
-          promptMeta: "编译后精简 Prompt（342 字，含禁装包与禁手写底线）",
+          promptMeta: "可复制的指令（342 字，含禁装包与禁手写底线）",
           prompt: [
             "读取当前目录 README.md 和 cohort.csv，以进展或死亡为终点，对两组开展考虑信息性删失（Informative Censoring）的生存分析。",
             "",
@@ -202,24 +202,6 @@
     }, 20);
   }
 
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (e) {
-      ok = false;
-    }
-    document.body.removeChild(ta);
-    return ok;
-  }
-
   function selectElementText(el) {
     if (!el || !window.getSelection) return;
     var range = document.createRange();
@@ -259,11 +241,8 @@
 
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(markSuccess, function () {
-        if (fallbackCopy(text)) markSuccess();
-        else markFail();
+        markFail();
       });
-    } else if (fallbackCopy(text)) {
-      markSuccess();
     } else {
       markFail();
     }
@@ -334,7 +313,7 @@
         html += '<div class="wb-guard-banner" role="note">' + escapeHtml(data.guardBanner) + "</div>";
       } else if (data.routes.length === 2) {
         html += '<div class="wb-route-head">';
-        html += '<div class="wb-route-tabs" role="group" aria-label="选择正交视角">';
+        html += '<div class="wb-route-tabs" role="group" aria-label="选择角度">';
         data.routes.forEach(function (r, idx) {
           var isAct = idx === state.routeIndex;
           html += '<button type="button" class="route-pill' + (isAct ? " is-active" : "") + '" data-route="' + idx + '" aria-pressed="' + (isAct ? "true" : "false") + '">';
@@ -425,7 +404,7 @@
 
     var copyLensBtn = stage.querySelector(".js-copy-lens");
     if (copyLensBtn) {
-      var lensText = data.atom + " (" + data.zh + ")";
+      var lensText = data.atom;
       copyLensBtn.addEventListener("click", function () {
         handleCopy(copyLensBtn, lensText, stage.querySelector(".concept-atom"));
       });

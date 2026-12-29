@@ -1,0 +1,24 @@
+.kb.concept #workbench{border:0;width:100%;border-radius:0;background:var(--kb-bg);display:block;max-width:none}
+.kb.concept .wb-tabs{background:none;border-bottom:1px solid var(--kb-rule);gap:16px;justify-content:flex-start;padding:0;display:flex;flex-wrap:wrap}
+.kb.concept .wb-tab{flex:initial;border:0;background:transparent;color:var(--kb-muted);font:500 16px/1.5 var(--kb-font);padding:9px 5px;border-radius:0}
+.kb.concept .wb-tab[aria-selected=true]{color:var(--kb-link);background:none}
+.kb.concept .wb-stage{padding:22px 0 36px;min-height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;align-items:start}
+.kb.concept .wb-stage>*{min-width:0}
+.kb.concept :is(.wb-input-bar,.wb-route-head,.wb-foot){grid-column:1/-1}
+.kb.concept .wb-input-bar{background:none;padding:0;border:0}
+.kb.concept .wb-query{font:600 21px/1.6 var(--kb-head);color:var(--kb-ink)}
+.kb.concept .wb-label{display:none}
+.kb.concept .wb-route-tabs{gap:12px}
+.kb.concept .route-pill{font-size:15px;min-height:44px;border-radius:6px;padding:8px 14px}
+.kb.concept .route-pill[aria-pressed=true]{background:var(--kb-action);color:white}
+.kb.concept .route-pill[aria-pressed=true] *{color:white}
+.kb.concept .concept-card{padding:14px 0 0;border:0;border-radius:0}
+.kb.concept .concept-meta dd,.kb.concept .wb-foot p,.kb.concept .prompt-code{font:400 15.5px/1.8 var(--kb-font);color:var(--kb-text)}
+.kb.concept .prompt-pre.is-collapsed{max-height:220px}
+.kb.concept .prompt-box{background:var(--kb-wash);border:0;padding:10px}
+.kb.concept .prompt-pre.is-collapsed:after{background:linear-gradient(transparent,var(--kb-wash))}
+.kb.concept .wb-foot{border-top:1px solid var(--kb-rule);padding:14px 0}
+.kb.concept main .section{background:var(--kb-bg);border-top:1px solid var(--kb-rule)}
+.kb.concept .wrap{padding-inline:0;width:var(--kb-width)}
+.kb.concept .tab-tag-guard{display:none}
+@media(max-width:800px){.kb.concept .wb-stage{display:flex;flex-direction:column;align-items:stretch;gap:14px}.kb.concept .wb-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:0}.kb.concept .wb-query{font-size:18px}.kb.concept .route-pill{font-size:14px;padding:8px}.kb.concept .wb-route-tabs{flex-wrap:wrap;gap:8px}.kb.concept .wb-limit-note{display:none}.kb.concept .wb-route-head{display:block}.kb.concept .prompt-box{max-width:100%;padding:6px}.kb.concept .wb-route-tabs button{max-width:100%;white-space:normal}}

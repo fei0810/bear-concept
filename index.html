@@ -12,46 +12,20 @@
   <meta property="og:url" content="https://kaopubear.top/bear-concept/">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="stylesheet" href="./site.css">
-</head>
-<body>
+<link rel="stylesheet" href="brand/tokens.css"><link rel="stylesheet" href="brand/brand.css"><link rel="stylesheet" href="brand/concept.css">
+ <noscript><style>body.kb button:not(#toggle-word-inline),.kb [role=tablist],.kb .kb-js{display:none!important}.kb #toggle-word-inline{pointer-events:none;display:inline;padding:0;border:0}.kb .prompt-pre.is-collapsed{max-height:none}.kb .kb-fallback{display:block}</style></noscript>
+ <script defer src="brand/reader.js"></script></head>
+<body class="kb concept">
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="./assets/mark.svg" width="28" height="28" alt="" aria-hidden="true">
-        <span class="brand-name">bear-concept</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#routing">触发与让路</a>
-        <a href="#evidence">消融证据</a>
-        <a href="#install">安装</a>
-        <a class="nav-external" href="https://github.com/fei0810/bear-concept" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </div>
-  </header>
+  <header class="kb-header" id="kb-home"><div class="kb-nav"><a class="kb-sign" href="./"><span>Bear Concept</span></a><nav aria-label="页面导航"><a href="#workbench">试用案例</a><a href="#routing">适用场景</a><a href="#evidence">测试结果</a><a href="#install">安装</a></nav><a class="kb-git" href="https://github.com/fei0810/bear-concept">GitHub <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></header>
 
   <main id="main">
     <!-- 区块 1: 首屏定位与 4 案例实时工作台 -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">MIT 开源 Agent Skill, 科研、写作、产品、编码通用</p>
-          <h1 id="hero-title">说不出名字，也能把问题问到点上。</h1>
-          <p class="hero-sub">你只能向 AI 要求你叫得出名字的东西；就算扔出一个口号，AI 也容易过度设计。bear-concept 先找到准确概念，再把它摊开成 1 到 2 条可直接执行的精简指令。</p>
-          <div class="hero-actions">
-            <button
-              type="button"
-              class="btn-primary copy-btn"
-              data-copy="npx skills add fei0810/bear-concept"
-              data-default-label="复制安装命令"
-              data-copied-label="已复制命令"
-            >复制安装命令</button>
-            <a class="btn-link" href="https://github.com/fei0810/bear-concept" target="_blank" rel="noopener noreferrer">查看开源仓库</a>
-          </div>
-        </div>
-
-        <div class="workbench" id="workbench" aria-label="真实案例交互工作台">
+    <section class="kb-mast"><p class="kb-id">反向寻名<small>Agent Skill</small></p>
+ <h1 id="hero-title">新用户下周没回来，<br>先查<em>哪一步</em>？</h1><p class="kb-lead">一句“留存上不去”，可以追问用户第一次做成了什么，也可以比较不同批次的用户。换个角度，看看交给 AI 的问题怎么变。</p>
+ <div class="kb-actions"><a href="#workbench" class="kb-go">比较两种问法<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15M4 11l6 6 6-6"/></svg></a><a class="kb-second" href="#install">安装技能</a></div>
+ <img src="brand/computer.webp" width="361" height="254" class="kb-mascot" alt=""></section><section class="kb-unit kb-rule"><div><p class="kb-kicker"><b>换一个角度</b>四个预设案例，可以展开并复制对应的指令。</p><div class="workbench" id="workbench" aria-label="四个公开案例">
           <div class="wb-tabs" role="tablist" aria-label="选择跨领域真实案例">
             <button type="button" class="wb-tab" role="tab" id="tab-growth" aria-controls="wb-stage" aria-selected="true" data-case="growth">产品增长</button>
             <button type="button" class="wb-tab" role="tab" id="tab-architecture" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="architecture">编码架构</button>
@@ -59,7 +33,7 @@
               <span>科研统计</span>
               <span class="tab-tag-guard">拦截</span>
             </button>
-            <button type="button" class="wb-tab" role="tab" id="tab-hysteresis" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="hysteresis">纯反向寻名</button>
+            <button type="button" class="wb-tab" role="tab" id="tab-hysteresis" aria-controls="wb-stage" aria-selected="false" tabindex="-1" data-case="hysteresis">只找名字</button>
           </div>
 
           <div class="wb-stage" id="wb-stage" role="tabpanel" aria-labelledby="tab-growth" tabindex="0">
@@ -70,7 +44,7 @@
             </div>
 
             <div class="wb-route-head">
-              <div class="wb-route-tabs" role="group" aria-label="选择正交视角">
+              <div class="wb-route-tabs" role="group" aria-label="选择角度">
                 <button type="button" class="route-pill is-active" data-route="0" aria-pressed="true">
                   <span class="route-tag">方案 A</span>
                   <span class="route-title">Activation</span>
@@ -80,7 +54,7 @@
                   <span class="route-title">Cohort Analysis</span>
                 </button>
               </div>
-              <span class="wb-limit-note" title="只拆相互正交的主矛盾路线，避免硬凑第 3 条同义改写">最多 2 条正交路线</span>
+              <span class="wb-limit-note" title="只拆相互正交的主矛盾路线，避免硬凑第 3 条同义改写">两种问法</span>
             </div>
 
             <article class="concept-card">
@@ -111,7 +85,7 @@
 
             <div class="prompt-box">
               <div class="prompt-bar">
-                <span class="prompt-meta">编译后精简 Prompt（272 字，零代码环境废话）</span>
+                <span class="prompt-meta">可复制的指令（272 字）</span>
                 <div class="prompt-actions">
                   <button type="button" class="text-btn toggle-prompt-btn" aria-expanded="false">展开全文</button>
                   <button type="button" class="copy-chip copy-btn" data-default-label="复制" data-copied-label="已复制">复制</button>
@@ -130,7 +104,7 @@
             </div>
 
             <div class="wb-foot">
-              <p class="wb-effect"><strong>预期效果：</strong>相比裸问容易堆砌新手引导建议，本指令强制区分功能使用与成果采用，并补齐主指标、护栏指标与判定条件。</p>
+              <p class="wb-effect"><strong>预期效果：</strong>相比直接问容易堆砌新手引导建议，本指令强制区分功能使用与成果采用，并补齐主指标、护栏指标与判定条件。</p>
               <p class="wb-confirm">只读分析确认：可单选 A 或 B，或按 B 到 A 顺序梳理，不修改任何文件。</p>
             </div>
           </div>
@@ -165,7 +139,7 @@
     <section class="section section-muted" id="routing" aria-labelledby="routing-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="routing-title">什么时候介入，什么时候自动让路</h2>
+          <h2 id="routing-title">什么问题适合先找概念？</h2>
           <p class="section-desc">平时聊天不用背命令，也不用担心装了 Skill 之后每个小问题都被长篇大论打断。</p>
         </div>
 
@@ -199,7 +173,7 @@
               <ol class="contract-steps">
                 <li>独立概念小卡片（原子名词、二级领域、通俗解释、场景价值）</li>
                 <li>1 到 2 条围栏 Prompt（每条不超过 500 汉字，含 <code>[待填]</code>）</li>
-                <li>相对裸问的预期效果差异</li>
+                <li>相对直接问的预期效果差异</li>
                 <li>权限明确的轻确认（不私自改文件）</li>
               </ol>
               <p class="playbook-note">可选目录外概念账本默认零读盘，仅在你显式点名「概念账本」或「playbook」时懒加载。</p>
@@ -221,10 +195,10 @@
           <div class="chart-panel">
             <div class="chart-header">
               <span class="chart-title">3 道编码任务的平均盲评得分（0 至 8 分制）</span>
-              <span class="chart-scale-note">坐标从 0 起，虚线为裸问基准 4.50</span>
+              <span class="chart-scale-note">坐标从 0 起，虚线为直接问基准 4.50</span>
             </div>
 
-            <div class="ablation-chart" role="img" aria-label="Round 1 消融实验平均分条形图：Arm A 白话裸问 4.50 分；Arm B 仅加概念名 3.83 分，相对 A 下降 0.67 分；Arm C 遮除概念名仅保留展开约束 7.50 分，相对 A 提升 3.00 分；Arm D 完整编译 7.83 分，相对 A 提升 3.33 分。">
+            <div class="ablation-chart" role="img" aria-label="Round 1 消融实验平均分条形图：Arm A 白话直接问 4.50 分；Arm B 仅加概念名 3.83 分，相对 A 下降 0.67 分；Arm C 遮除概念名仅保留展开约束 7.50 分，相对 A 提升 3.00 分；Arm D 完整编译 7.83 分，相对 A 提升 3.33 分。">
               <div class="chart-axis" aria-hidden="true">
                 <span class="axis-spacer"></span>
                 <div class="axis-ticks">
@@ -238,7 +212,7 @@
               </div>
 
               <div class="chart-row">
-                <span class="row-label">A 白话裸问</span>
+                <span class="row-label">A 白话直接问</span>
                 <div class="row-track">
                   <span class="baseline-line" aria-hidden="true"></span>
                   <span class="bar bar-a" style="width: 56.25%"></span>
@@ -291,7 +265,7 @@
                 <tbody>
                   <tr>
                     <td>Arm A</td>
-                    <td>白话裸问</td>
+                    <td>白话直接问</td>
                     <td>4.50</td>
                     <td>基准</td>
                   </tr>
@@ -347,7 +321,7 @@
     <section class="section section-muted" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="install-title">4 种方式装进你正在用的 Agent</h2>
+          <h2 id="install-title">选择一种安装方式</h2>
           <p class="section-desc">纯协议设计，无需配置检索 API Key，无必选后台脚本。</p>
         </div>
 
@@ -429,6 +403,6 @@ python3 -B install_offline.py</code></pre>
   </footer>
 
   <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
-  <script src="./site.js"></script>
+  <script src="./site.js?v=fe35866a7d"></script>
 </body>
 </html>
